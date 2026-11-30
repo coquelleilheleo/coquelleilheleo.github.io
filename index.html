@@ -2,613 +2,466 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Léo Coquelle Ilhe | e-Portfolio</title>
-<meta name="description" content="e-Portfolio of Léo Coquelle Ilhe, electrical engineering apprentice at ENSEEIHT.">
+<meta name="description" content="e-Portfolio of Léo Coquelle Ilhe, electrical engineering apprentice at ENSEEIHT and RTE.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<script>
-/* Theme and power state are set before first paint to avoid a flash */
-(function () {
-  var r = document.documentElement;
-  try { var t = localStorage.getItem('theme'); if (t) r.setAttribute('data-theme', t); } catch (e) {}
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('off');
-})();
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #EDF0EF;
-  --panel: #F7F8F8;
-  --ink: #1C2630;
-  --muted: #56626D;
-  --line: #A3ADB5;
-  --live: #C98A00;
-  --lock: #B3261E;
-  --glow: none;
-  --flow: var(--live);     /* colour of energised conductors */
-  --pad: 1.25rem;          /* side padding of .wrap */
-  --fx: calc(var(--pad) + 11px); /* x of the vertical feeder */
-  --indent: 2.5rem;        /* where content starts, right of the feeder */
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #FFFFFF;
+  --soft: #F6F8F9;
+  --ink: #141A21;
+  --text: #3D4752;
+  --muted: #6B7682;
+  --line: #E3E7EA;
+  --accent: #0F7490;
+  --accent-soft: #E7F3F6;
+  --radius: 12px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #151C22; --panel: #1C252D; --ink: #E3E8EB;
-    --muted: #97A3AD; --line: #4A5661; --live: #E3A82A; --lock: #F2766B;
-    --glow: 0 0 22px rgba(227, 168, 42, .35);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #151C22; --panel: #1C252D; --ink: #E3E8EB;
-  --muted: #97A3AD; --line: #4A5661; --live: #E3A82A; --lock: #F2766B;
-  --glow: 0 0 22px rgba(227, 168, 42, .35);
-  color-scheme: dark;
-}
-:root.off { --flow: var(--line); }
-
-*, *::before, *::after { box-sizing: inherit; }
-html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 1.0625rem/1.6 "Barlow", "Segoe UI", Arial, sans-serif;
-  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.7 "Inter", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 60rem; margin: 0 auto; padding: 0 var(--pad); }
+a { color: var(--accent); }
+.mono { font-family: "JetBrains Mono", Consolas, monospace; }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
 
-/* Header */
-header.wrap {
-  padding-top: 3rem;
-  padding-bottom: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
+/* ---------- Top bar ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
 }
-.name {
-  font: 700 clamp(2.4rem, 8vw, 4rem)/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
-  margin: 0;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  text-shadow: var(--glow);
-  -webkit-text-stroke: 1.2px transparent;
-  transition: color .7s ease .35s, text-shadow .7s ease .35s, -webkit-text-stroke-color .3s;
+.top.scrolled { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
+.logo { font: 700 1.05rem/1 "Space Grotesk", sans-serif; color: var(--ink); text-decoration: none; letter-spacing: .02em; }
+.logo span { color: var(--accent); }
+.top nav { flex: 1; overflow-x: auto; scrollbar-width: none; }
+.top nav::-webkit-scrollbar { display: none; }
+.top nav ul { display: flex; justify-content: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.top nav a {
+  display: block; padding: .4rem .7rem; border-radius: 6px;
+  font: 400 .86rem/1 "JetBrains Mono", Consolas, monospace;
+  color: var(--muted); text-decoration: none; white-space: nowrap;
 }
-.off .name {
-  color: transparent;
-  text-shadow: none;
-  -webkit-text-stroke-color: var(--line);
-  transition: color .3s, text-shadow .3s, -webkit-text-stroke-color .3s;
+.top nav a:hover { color: var(--ink); background: var(--soft); }
+.top nav a.on { color: var(--accent); background: var(--accent-soft); }
+.btn {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .7rem 1.15rem; border-radius: 8px;
+  font: 500 .9rem/1 "JetBrains Mono", Consolas, monospace;
+  text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line); color: var(--ink); background: var(--bg);
+  transition: border-color .15s, background .15s, color .15s;
 }
-.role { margin: .6rem 0 0; color: var(--muted); font-size: 1.15rem; }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: #0B5D74; border-color: #0B5D74; }
+.btn.ghost { border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--ink); }
+.btn.small { padding: .5rem .8rem; font-size: .8rem; }
+.top .btn { flex: none; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Dark mode toggle */
-.theme {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  margin-top: .3rem;
-  padding: .35rem .65rem;
-  background: var(--panel);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-  border-radius: 3px;
-  font: 500 .9rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
-  cursor: pointer;
-}
-.track { position: relative; width: 26px; height: 14px; border: 1.5px solid var(--line); border-radius: 7px; }
-.knob {
-  position: absolute; top: 1.5px; left: 1.5px;
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--line);
-  transition: transform .2s ease, background .2s ease;
-}
-.theme[aria-pressed="true"] .knob { transform: translateX(12px); background: var(--live); }
-button:focus-visible, nav a:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
-@media (max-width: 34rem) {
-  header.wrap { flex-direction: column-reverse; padding-top: 1rem; }
-  .theme { align-self: flex-end; margin: 0 0 .75rem; }
-}
+/* ---------- Hero (Welcome) ---------- */
+.hero { min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); display: grid; place-items: center; text-align: center; padding: 3rem 0 4rem; position: relative; }
+.hero img { width: 10rem; height: 12.5rem; object-fit: cover; border-radius: 16px; display: block; margin: 0 auto 1.6rem; box-shadow: 0 10px 30px rgba(20, 26, 33, .12); }
+.eyebrow { font: 500 .78rem/1.4 "JetBrains Mono", Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 .9rem; }
+.hero h1 { font: 700 clamp(2.6rem, 8vw, 4.6rem)/1.02 "Space Grotesk", sans-serif; letter-spacing: -.03em; color: var(--ink); margin: 0; }
+.hero .lead { font-size: clamp(1.1rem, 2.6vw, 1.4rem); line-height: 1.45; max-width: 36rem; margin: 1.2rem auto 2rem; color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.down { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); color: var(--muted); }
 
-/* Busbar: main breaker, then one bay per tab */
-nav.wrap { overflow-x: auto; scrollbar-width: none; padding-top: 20px; }
-nav::-webkit-scrollbar { display: none; }
-nav ul { display: flex; list-style: none; margin: 0; padding: 0; min-width: 44rem; }
-nav li { flex: 1; border-top: 3px solid var(--flow); transition: border-color .15s linear calc(var(--i, 0) * 60ms); }
-.off nav li { transition-delay: 0s; }
-nav li.src { flex: none; width: 72px; border-top: 0; margin-top: -20px; }
+/* ---------- Sections ---------- */
+.block { padding: 5.5rem 0; border-top: 1px solid var(--line); }
+.block.alt { background: var(--soft); }
+.head { max-width: 40rem; margin: 0 auto 3rem; text-align: center; }
+.head h2 { font: 700 clamp(2rem, 5vw, 2.7rem)/1.1 "Space Grotesk", sans-serif; letter-spacing: -.02em; color: var(--ink); margin: 0 0 .8rem; }
+.head p { margin: 0; color: var(--muted); }
+h3 { font: 600 1.3rem/1.25 "Space Grotesk", sans-serif; color: var(--ink); margin: 0; letter-spacing: -.01em; }
+h4 { font: 500 .78rem/1.4 "JetBrains Mono", Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+.meta { font: 400 .82rem/1.5 "JetBrains Mono", Consolas, monospace; color: var(--muted); margin: .35rem 0 0; }
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 600; }
 
-.breaker {
-  display: block; width: 100%; padding: 0; margin: 0;
-  background: none; border: 0; cursor: pointer;
-}
-.breaker svg { width: 72px; height: 60px; display: block; overflow: visible; }
-.breaker .src-in { stroke: var(--live); }
-.breaker .src-out { stroke: var(--flow); }
-.breaker .box { fill: var(--panel); stroke: var(--ink); transition: stroke .2s; }
-.breaker:hover .box { stroke: var(--live); }
-.breaker .slot-l { fill: var(--paper); stroke: var(--muted); }
-.breaker .lever { fill: var(--live); transition: transform .18s ease, fill .18s; }
-.off .breaker .lever { transform: translateY(10px); fill: var(--lock); }
-.breaker .lock { opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
-.breaker .lock * { stroke: var(--lock); }
-.breaker .lock rect { fill: var(--lock); }
-.off .breaker .lock { opacity: 1; transform: none; }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; }
+.alt .card { box-shadow: 0 1px 2px rgba(20, 26, 33, .04); }
+.grid { display: grid; gap: 1.25rem; }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.stack { display: grid; gap: 1.25rem; max-width: 52rem; margin: 0 auto; }
 
-nav a {
-  display: flex; align-items: flex-end; gap: .4rem;
-  color: var(--muted); text-decoration: none;
-  font: 500 .95rem/1.1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
-}
-nav a span { padding-bottom: .15rem; max-width: 5.5rem; }
-nav a svg { width: 24px; height: 44px; flex: none; display: block; }
-nav a svg .feed { stroke: var(--flow); transition: stroke .15s linear calc(var(--i, 0) * 60ms); }
-nav a svg .blade, nav a svg .out { stroke: var(--line); }
-nav a svg .blade { transform-origin: 12px 28px; transform: rotate(-38deg); transition: transform .25s ease; }
-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
-nav a[aria-current="page"] .blade { transform: rotate(0); stroke: var(--flow); }
-nav a[aria-current="page"] .out { stroke: var(--flow); }
-nav a:hover { color: var(--ink); }
+/* About */
+.about { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; max-width: 56rem; margin: 0 auto; align-items: start; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.facts li { border-left: 2px solid var(--accent); padding-left: 1rem; }
+.facts b { display: block; font: 700 1.6rem/1.1 "Space Grotesk", sans-serif; color: var(--ink); }
+.facts span { font-size: .92rem; color: var(--muted); }
 
-/* Tie: carries the active bay down to the feeder */
-.tie { position: relative; height: 1.75rem; }
-.tie::before, .tie::after { content: ""; position: absolute; background: var(--flow); }
-.tie::after { left: calc(var(--bx, 12px) - 1px); top: 0; width: 2px; height: 100%; }
-.tie::before { left: 11px; bottom: 0; height: 2px; width: calc(var(--bx, 12px) - 10px); }
+/* STAR projects */
+.project header { margin-bottom: 1.4rem; }
+.tag { display: inline-block; font: 500 .72rem/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: .35rem .55rem; border-radius: 4px; margin-bottom: .8rem; }
+.star { display: grid; grid-template-columns: 6.5rem 1fr; gap: .9rem 1.5rem; margin: 0; }
+.star dt { font: 500 .78rem/1.9 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.star dd { margin: 0; }
+.star ul { margin: 0; padding-left: 1.1rem; }
+.star li + li { margin-top: .3rem; }
 
-/* Sections: a vertical feeder with every block branched off it */
-section { position: relative; padding: .75rem 0 3rem var(--indent); }
-section::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: var(--flow); }
-.js section { display: none; }
-.js section.shown { display: block; }
-h2 { font: 700 2rem/1.1 "Barlow Semi Condensed", "Arial Narrow", sans-serif; margin: 0 0 .5rem; }
-.intro { color: var(--muted); max-width: 38rem; margin: 0 0 1.25rem; }
-.stack { display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; }
-.slot {
-  position: relative;
-  background: var(--panel);
-  border: 1.5px dashed var(--line);
-  border-radius: 3px;
-  padding: 1rem 1.25rem;
-}
-.slot.done { border-style: solid; }
-.slot::before, .slot::after { content: ""; position: absolute; background: var(--flow); }
-.slot::before { top: 1.35rem; left: calc(12px - var(--indent) - 1.5px); width: calc(var(--indent) - 12px); height: 2px; }
-.slot::after { top: calc(1.35rem - 3px); left: calc(12px - var(--indent) - 5.5px); width: 8px; height: 8px; border-radius: 50%; }
-.slot h3 { margin: 0 0 .25rem; font-size: 1.1rem; font-weight: 600; }
-.slot p { margin: 0; color: var(--muted); font-size: .98rem; }
-.photo { width: 9rem; aspect-ratio: 4 / 5; display: grid; place-items: center; color: var(--muted); }
-.photo.done { padding: .35rem; }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px; }
-.slot p + p, .slot p + ul, .slot ul + p { margin-top: .5rem; }
-.slot ul { margin: .35rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .98rem; }
-.slot li + li { margin-top: .2rem; }
-.slot strong { color: var(--ink); font-weight: 600; }
-.slot a { color: var(--ink); text-decoration-color: var(--live); text-underline-offset: 3px; }
-.slot a:hover { color: var(--live); }
-.slot a:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
-.meta { display: block; color: var(--muted); font-size: .9rem; margin: -.1rem 0 .35rem; }
-.slot h4 { margin: .9rem 0 0; font-size: 1rem; font-weight: 600; }
-.cv-row { display: grid; grid-template-columns: 6.5rem 1fr; gap: .1rem .75rem; margin-top: .35rem; font-size: .98rem; }
-.cv-row b { color: var(--live); font-weight: 600; font-variant-numeric: tabular-nums; }
-.cv-row span { color: var(--muted); }
-.cv-row span strong { display: block; }
-.shot { display: block; margin-top: .75rem; height: 16rem; overflow: hidden; border: 1.5px solid var(--line); border-radius: 3px; }
+/* Coming soon */
+.soon { border-style: dashed; background: transparent; }
+.soon h3 { color: var(--muted); }
+.soon .pill { display: inline-block; font: 500 .7rem/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .35rem .6rem; margin-bottom: .8rem; }
+.soon p { color: var(--muted); font-size: .95rem; }
+
+/* Career */
+.ad { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+.ad .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+.shot { display: block; height: 22rem; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; position: relative; }
 .shot img { width: 100%; height: auto; display: block; }
-.shot:hover { border-color: var(--live); }
+.shot::after { content: ""; position: absolute; inset: auto 0 0 0; height: 5rem; background: linear-gradient(transparent, rgba(255,255,255,.95)); }
+.shot:hover { border-color: var(--accent); }
+.doc { display: flex; flex-direction: column; }
+.doc p { color: var(--text); flex: 1; }
+.doc .btn { align-self: flex-start; margin-top: 1rem; }
+.icon { width: 2.6rem; height: 2.6rem; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 1.1rem; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; padding-top: 0; }
+.timeline time { font: 400 .85rem/1.9 "JetBrains Mono", Consolas, monospace; color: var(--accent); }
+.timeline strong { display: block; line-height: 1.4; }
+.timeline span { color: var(--muted); font-size: .95rem; }
+.skills { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.skills li { font-size: .9rem; padding: .4rem .75rem; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); }
+.subhead { font: 600 1.05rem/1.3 "Space Grotesk", sans-serif; color: var(--ink); margin: 3rem 0 1.25rem; text-align: center; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 4rem 0 3rem; text-align: center; }
+footer h2 { font: 700 1.8rem/1.2 "Space Grotesk", sans-serif; color: var(--ink); margin: 0 0 .6rem; }
+footer p { color: var(--muted); }
+footer .small { font-size: .85rem; margin-top: 2.5rem; }
+
+/* Reveal on scroll */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.seen { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 52rem) {
+  .top .btn { display: none; }
+  .top nav ul { justify-content: flex-start; }
+  .about, .ad, .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .about { gap: 2rem; }
+}
 @media (max-width: 34rem) {
-  .cv-row { grid-template-columns: 1fr; }
-  .cv-row span { margin-bottom: .45rem; }
-}
-
-/* Indicator lamp on each branch: lit when the block is filled and the site is powered */
-.lamp {
-  position: absolute;
-  top: calc(1.35rem - 6px);
-  left: calc((12px - var(--indent)) / 2 - 8px);
-  width: 14px; height: 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 50%;
-  background: var(--paper);
-  z-index: 1;
-  transition: background .3s, border-color .3s, box-shadow .3s;
-}
-.lamp::before, .lamp::after {
-  content: ""; position: absolute; left: 50%; top: 50%;
-  width: 9px; height: 1.5px; background: var(--line);
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-.lamp::after { transform: translate(-50%, -50%) rotate(-45deg); }
-:root:not(.off) .slot.done .lamp {
-  background: var(--live);
-  border-color: var(--live);
-  box-shadow: 0 0 10px var(--live);
-}
-:root:not(.off) .slot.done .lamp::before, :root:not(.off) .slot.done .lamp::after { background: var(--paper); }
-
-/* Footer: the feeder ends at earth */
-footer.wrap { position: relative; padding-bottom: 2.5rem; }
-footer svg { position: absolute; left: calc(var(--fx) - 11px); top: 0; width: 24px; height: 30px; }
-footer svg line { stroke: var(--flow); }
-footer p { margin: 0; padding: .55rem 0 0 var(--indent); color: var(--muted); font-size: .9rem; }
-
-#sparks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  .wrap { padding: 0 1.1rem; }
+  .logo { display: none; }
+  .card { padding: 1.4rem; }
+  .block { padding: 4rem 0; }
+  .star { grid-template-columns: 1fr; gap: .2rem; }
+  .star dd { margin-bottom: .8rem; }
+  .timeline li { grid-template-columns: 1fr; gap: 0; }
+  .hero img { width: 8.5rem; height: 10.6rem; }
 }
 </style>
 </head>
 <body>
 <script>document.body.classList.add('js');</script>
 
-<header class="wrap">
-  <div>
-    <h1 class="name">Léo Coquelle Ilhe</h1>
-    <p class="role">Electrical engineering apprentice at ENSEEIHT, Toulouse</p>
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="#welcome">L<span>C</span>I</a>
+    <nav aria-label="Portfolio sections">
+      <ul>
+        <li><a href="#welcome">Welcome</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#mobility">Mobility</a></li>
+        <li><a href="#passions">Passions</a></li>
+        <li><a href="#civic">Civic Engagement</a></li>
+      </ul>
+    </nav>
+    <a class="btn small" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">CV ↓</a>
   </div>
-  <button class="theme" type="button" aria-pressed="false"><span class="track" aria-hidden="true"><span class="knob"></span></span>Dark mode</button>
-</header>
-<canvas id="sparks" aria-hidden="true"></canvas>
+</div>
 
-<nav class="wrap" aria-label="Portfolio sections">
-  <ul>
-    <li class="src">
-      <button class="breaker" type="button" aria-pressed="true" aria-label="Main breaker" title="Main breaker">
-        <svg viewBox="0 0 72 60" aria-hidden="true" fill="none" stroke-linecap="round">
-          <line class="src-in" x1="0" y1="21.5" x2="16" y2="21.5" stroke-width="3"/>
-          <line class="src-out" x1="44" y1="21.5" x2="72" y2="21.5" stroke-width="3"/>
-          <rect class="box" x="16" y="5" width="28" height="34" rx="3" stroke-width="2"/>
-          <rect class="slot-l" x="25" y="11" width="10" height="22" rx="2" stroke-width="1.2"/>
-          <rect class="lever" x="26.5" y="12.5" width="7" height="9" rx="1.5"/>
-          <g class="lock" stroke-width="1.8">
-            <path d="M26.5 40v-3.5a3.5 3.5 0 0 1 7 0V40"/>
-            <rect x="24" y="40" width="12" height="9" rx="1.5" stroke="none"/>
-          </g>
-        </svg>
-      </button>
-    </li>
-    <li style="--i:1"><a href="#welcome"><svg viewBox="0 0 24 44" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round"><line class="feed" x1="12" y1="0" x2="12" y2="14"/><line class="blade" x1="12" y1="28" x2="12" y2="14"/><line class="out" x1="12" y1="28" x2="12" y2="44"/></svg><span>Welcome</span></a></li>
-    <li style="--i:2"><a href="#projects"><svg viewBox="0 0 24 44" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round"><line class="feed" x1="12" y1="0" x2="12" y2="14"/><line class="blade" x1="12" y1="28" x2="12" y2="14"/><line class="out" x1="12" y1="28" x2="12" y2="44"/></svg><span>Projects</span></a></li>
-    <li style="--i:3"><a href="#career"><svg viewBox="0 0 24 44" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round"><line class="feed" x1="12" y1="0" x2="12" y2="14"/><line class="blade" x1="12" y1="28" x2="12" y2="14"/><line class="out" x1="12" y1="28" x2="12" y2="44"/></svg><span>Career</span></a></li>
-    <li style="--i:4"><a href="#mobility"><svg viewBox="0 0 24 44" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round"><line class="feed" x1="12" y1="0" x2="12" y2="14"/><line class="blade" x1="12" y1="28" x2="12" y2="14"/><line class="out" x1="12" y1="28" x2="12" y2="44"/></svg><span>Mobility</span></a></li>
-    <li style="--i:5"><a href="#passions"><svg viewBox="0 0 24 44" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round"><line class="feed" x1="12" y1="0" x2="12" y2="14"/><line class="blade" x1="12" y1="28" x2="12" y2="14"/><line class="out" x1="12" y1="28" x2="12" y2="44"/></svg><span>Passions</span></a></li>
-    <li style="--i:6"><a href="#civic"><svg viewBox="0 0 24 44" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round"><line class="feed" x1="12" y1="0" x2="12" y2="14"/><line class="blade" x1="12" y1="28" x2="12" y2="14"/><line class="out" x1="12" y1="28" x2="12" y2="44"/></svg><span>Civic Engagement</span></a></li>
-  </ul>
-</nav>
-
-<!-- To light a block's lamp once it is filled: change class="slot" to class="slot done" -->
-<main class="wrap">
-  <div class="tie" aria-hidden="true"></div>
-
-  <section id="tab-welcome">
-    <h2>Welcome</h2>
-    <div class="stack">
-      <div class="slot photo done"><img src="photo.jpg" alt="Portrait of Léo Coquelle Ilhe" width="480" height="600"></div>
-      <div class="slot done"><h3>About me</h3>
-        <p>I'm Léo, 25, a first-year engineering apprentice in the 3EA programme (electrical engineering and automation) at ENSEEIHT in Toulouse.</p>
-        <p>Since 2022 I've been working at RTE, the French electricity transmission system operator, in a specialised substation maintenance team in Béziers: high-voltage circuit breakers, disconnectors, power transformers and measurement units, with strict safety rules and a lot of autonomy in the field.</p>
-        <p>My path wasn't a straight line: a marketing baccalaureate, a year of psychology, then a CAP as an electrician. That last one made the choice for me. RTE offered me a job after my BTS; I chose to go on to an engineering degree instead, with my management's support, and to stay with RTE as an apprentice.</p>
-      </div>
-      <div class="slot done"><h3>Links</h3>
-        <ul>
-          <li>Email: <a href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a></li>
-          <li>CV: <a href="#career">see the Career tab</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-projects">
-    <h2>Projects</h2>
-    <p class="intro">Company and ENSEEIHT projects, each told the same way: situation, task, action, result.</p>
-    <div class="stack">
-      <div class="slot done"><h3>High-voltage substation maintenance</h3>
-        <span class="meta">Apprenticeship · RTE, Béziers · 2022 – 2026</span>
-        <p><strong>Situation.</strong> RTE runs France's high-voltage transmission grid. Its specialised substation teams keep the equipment of their area available and safe.</p>
-        <p><strong>Task.</strong> As an apprentice technician in one of those teams, first during my vocational baccalaureate, then during my BTS, I maintained the high-voltage equipment of the substations around Béziers.</p>
-        <p><strong>Action.</strong></p>
-        <ul>
-          <li>Preventive and corrective maintenance of circuit breakers, disconnectors, power transformers and measurement units.</li>
-          <li>Infrared thermography: setting up the camera, finding hot spots, writing the intervention reports.</li>
-          <li>Applying high-voltage safety rules and work procedures, travelling regularly between substations.</li>
-        </ul>
-        <p><strong>Tools.</strong> Infrared camera, electrical diagrams and drawings, HV work procedures.</p>
-        <p><strong>Result.</strong> Four years in the team, and a job offer from RTE once I had my BTS.</p>
-      </div>
-      <div class="slot done"><h3>Equipment replacement: site lead</h3>
-        <span class="meta">End-of-course project · BTS Systems Maintenance · 2026</span>
-        <p><strong>Situation.</strong> The final project of my BTS Systems Maintenance.</p>
-        <p><strong>Task.</strong> Lead the full replacement of motor-driven fans, motor pumps, cabling and protection devices, from the study to the delivery.</p>
-        <p><strong>Action.</strong></p>
-        <ul>
-          <li>Planned the operations and identified the critical path.</li>
-          <li>Drew up the quotes and selected the suppliers.</li>
-          <li>Coordinated the contractors, assigned the tasks, supervised the site.</li>
-          <li>Handled technical surprises and made the trade-offs on my own.</li>
-        </ul>
-        <p><strong>Result.</strong> Delivered within the operational constraints, with congratulations from the Works Manager for the rigour of the execution.</p>
-      </div>
-      <div class="slot"><h3>Current apprenticeship mission</h3><p>My mission as an ENSEEIHT apprentice: to be completed.</p></div>
-      <div class="slot"><h3>ENSEEIHT projects</h3><p>To be completed.</p></div>
-    </div>
-  </section>
-
-  <section id="tab-career">
-    <h2>Career</h2>
-    <p class="intro">One real job ad drives everything below: my CV, my cover letter, my LinkedIn headline and my pitch tell the same story.</p>
-    <div class="stack">
-      <div class="slot done"><h3>1 · The job ad</h3>
-        <span class="meta">GE Vernova · Verviers, Belgium · posted 23 October 2026 · Job ID R5056897</span>
-        <p><strong>Field Engineer – High Voltage / Gas-Insulated Switchgear Equipment.</strong> Installation, testing, commissioning and troubleshooting of high-voltage equipment, on site, with engineering teams, contractors and customers.</p>
-        <p><strong>Why this ad.</strong> It asks for what four years at RTE taught me: experience in electrical substations and maintenance, transformers and switchgear, reading drawings, strong safety awareness and autonomy on site. It is international, in English, and French is an advantage.</p>
-        <ul>
-          <li><a href="https://careers.gevernova.com/field-engineer-high-voltage-gas-insulated-switchgear-equipment-m-f/job/R5056897" target="_blank" rel="noopener">Read the ad on GE Vernova's site</a></li>
-          <li><a href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener">Screenshot of the ad (30 November 2026)</a></li>
-        </ul>
-        <a class="shot" href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener"><img src="career/job-ad-ge-vernova.jpg" alt="Screenshot of the GE Vernova job ad: Field Engineer, High Voltage / Gas-Insulated Switchgear Equipment" width="1100" height="3060" loading="lazy"></a>
-      </div>
-      <div class="slot done"><h3>My CV</h3>
-        <span class="meta">High-Voltage Maintenance Technician · RTE Apprentice</span>
-        <h4>Experience</h4>
-        <div class="cv-row">
-          <b>2022 – 2026</b><span><strong>Apprentice technician, specialised substation team</strong>RTE, Béziers</span>
-          <b>2020 – 2021</b><span><strong>Apprentice electrician</strong>Simon Frères, Béziers</span>
+<main>
+  <!-- ========== WELCOME ========== -->
+  <section id="welcome">
+    <div class="hero wrap">
+      <div>
+        <img src="photo.jpg" alt="Portrait of Léo Coquelle Ilhe" width="480" height="600">
+        <p class="eyebrow">High voltage · Substations · Engineering</p>
+        <h1>Léo Coquelle Ilhe</h1>
+        <p class="lead">Electrical engineering apprentice at ENSEEIHT, with four years in a high-voltage substation team at RTE.</p>
+        <div class="actions">
+          <a class="btn primary" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+          <a class="btn" href="#career">Career &amp; pitch →</a>
+          <a class="btn ghost" href="#projects">View projects ↓</a>
         </div>
-        <h4>Education</h4>
-        <div class="cv-row">
-          <b>2026 →</b><span><strong>Engineering degree (3EA), work-study</strong>ENSEEIHT, Toulouse</span>
-          <b>2024 – 2026</b><span><strong>BTS Systems Maintenance, option A</strong>Purple Campus, Béziers</span>
-          <b>2022 – 2024</b><span><strong>Vocational baccalaureate MSPC, with distinction</strong>Purple Campus, Béziers</span>
-          <b>2021</b><span><strong>CAP Electrician</strong>Purple Campus, Béziers</span>
-          <b>2020</b><span><strong>One year of psychology</strong>Paul-Valéry University, Béziers</span>
-          <b>2019</b><span><strong>Technological baccalaureate, marketing</strong>Lycée Henri IV, Béziers</span>
-        </div>
-        <h4>Skills</h4>
-        <ul>
-          <li><strong>Technical:</strong> preventive and corrective HV maintenance, infrared thermography, reading electrical diagrams and drawings.</li>
-          <li><strong>Project management:</strong> planning and critical path, quotes and supplier selection, team coordination.</li>
-          <li><strong>Safety:</strong> HV safety rules and procedures.</li>
-          <li><strong>Languages:</strong> French (native), English (B2).</li>
-        </ul>
       </div>
-      <div class="slot"><h3>My cover letter</h3><p>In English, answering the job ad point by point: to be completed.</p></div>
-      <div class="slot"><h3>2 · LinkedIn</h3><p>My up-to-date profile, with my apprenticeship as current position: to be completed.</p></div>
-      <div class="slot"><h3>3 · My Job Glasses interview 1</h3><p>Who I met, why, and what I learnt: to be completed.</p></div>
-      <div class="slot"><h3>My Job Glasses interview 2</h3><p>Who I met, why, and what I learnt: to be completed.</p></div>
-      <div class="slot"><h3>Elevator pitch video</h3><p>Three minutes in English: who I am today, a short look back, and where I'm going. To be completed.</p></div>
+      <svg class="down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+
+    <div class="block alt">
+      <div class="wrap">
+        <div class="head reveal"><h2>About me</h2></div>
+        <div class="about reveal">
+          <div>
+            <p>I'm Léo, 25, a first-year engineering apprentice in the 3EA programme (electrical engineering and automation) at ENSEEIHT in Toulouse.</p>
+            <p>Since 2022 I've been working at RTE, the French electricity transmission system operator, in a specialised substation maintenance team in Béziers: high-voltage circuit breakers, disconnectors, power transformers and measurement units, with strict safety rules and a lot of autonomy in the field.</p>
+            <p>My path wasn't a straight line: a marketing baccalaureate, a year of psychology, then a CAP as an electrician. That last one made the choice for me. RTE offered me a job after my BTS; I chose to go on to an engineering degree instead, with my management's support, and to stay with RTE as an apprentice.</p>
+            <p>Contact: <a href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a></p>
+          </div>
+          <ul class="facts">
+            <li><b>4 years</b><span>in an HV substation maintenance team at RTE</span></li>
+            <li><b>3EA</b><span>electrical engineering &amp; automation, ENSEEIHT, 2026 – 2029</span></li>
+            <li><b>From CAP to engineer</b><span>CAP, Bac Pro with highest honours, BTS, then ENSEEIHT</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="tab-mobility">
-    <h2>Mobility</h2>
-    <p class="intro">ENSEEIHT asks for 17 weeks abroad, to be validated by semester 9. Three international projects, each with the destination, my reasons, and how it fits with RTE.</p>
-    <div class="stack">
-      <div class="slot"><h3>First choice</h3><p>Destination, reasons, feasibility with RTE: to be completed.</p></div>
-      <div class="slot"><h3>Second choice</h3><p>Destination, reasons, feasibility with RTE: to be completed.</p></div>
-      <div class="slot"><h3>Third choice</h3><p>Destination, reasons, feasibility with RTE: to be completed.</p></div>
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Projects</h2>
+        <p>Company and ENSEEIHT projects, each told the same way: situation, task, action, result.</p>
+      </div>
+      <div class="stack">
+        <article class="card project reveal">
+          <header>
+            <span class="tag">Company · RTE</span>
+            <h3>High-voltage substation maintenance</h3>
+            <p class="meta">Apprenticeship · RTE, Béziers · 2022 – 2026</p>
+          </header>
+          <dl class="star">
+            <dt>Situation</dt><dd>RTE runs France's high-voltage transmission grid. Its specialised substation teams keep the equipment of their area available and safe.</dd>
+            <dt>Task</dt><dd>As an apprentice technician in one of those teams, first during my vocational baccalaureate, then during my BTS, I maintained the high-voltage equipment of the substations around Béziers.</dd>
+            <dt>Action</dt><dd><ul>
+              <li>Preventive and corrective maintenance of circuit breakers, disconnectors, power transformers and measurement units.</li>
+              <li>Infrared thermography: setting up the camera, finding hot spots, writing the intervention reports.</li>
+              <li>Applying high-voltage safety rules and work procedures, travelling regularly between substations.</li>
+              <li>Tools: infrared camera, electrical diagrams and drawings, HV work procedures.</li>
+            </ul></dd>
+            <dt>Result</dt><dd>Four years in the team, and a job offer from RTE once I had my BTS.</dd>
+          </dl>
+        </article>
+
+        <article class="card project reveal">
+          <header>
+            <span class="tag">School · BTS</span>
+            <h3>Equipment replacement: site lead</h3>
+            <p class="meta">End-of-course project · BTS Systems Maintenance · 2026</p>
+          </header>
+          <dl class="star">
+            <dt>Situation</dt><dd>The final project of my BTS Systems Maintenance.</dd>
+            <dt>Task</dt><dd>Lead the full replacement of motor-driven fans, motor pumps, cabling and protection devices, from the study to the delivery.</dd>
+            <dt>Action</dt><dd><ul>
+              <li>Planned the operations and identified the critical path.</li>
+              <li>Drew up the quotes and selected the suppliers.</li>
+              <li>Coordinated the contractors, assigned the tasks, supervised the site.</li>
+              <li>Handled technical surprises and made the trade-offs on my own.</li>
+            </ul></dd>
+            <dt>Result</dt><dd>Delivered within the operational constraints, with congratulations from the Works Manager for the rigour of the execution.</dd>
+          </dl>
+        </article>
+
+        <div class="grid two">
+          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Current apprenticeship mission</h3><p class="meta">Company · RTE · 2026 –</p><p>My mission as an ENSEEIHT apprentice, told in STAR.</p></article>
+          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>ENSEEIHT projects</h3><p class="meta">School · ENSEEIHT</p><p>My engineering school projects, told in STAR.</p></article>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="tab-passions">
-    <h2>Passions</h2>
-    <div class="stack">
-      <div class="slot done"><h3>Martial arts</h3><p>I train, and I'm also a teaching assistant: helping others learn the moves I'm still working on.</p></div>
-      <div class="slot done"><h3>Piano and chess</h3><p>Two things that reward patience and practice, away from the substations.</p></div>
+  <!-- ========== CAREER ========== -->
+  <section id="career" class="block alt">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Career</h2>
+        <p>One real job ad drives everything below: my CV, my cover letter, my LinkedIn headline and my pitch tell the same story.</p>
+      </div>
+
+      <div class="stack" style="max-width:none">
+        <article class="card reveal">
+          <div class="ad">
+            <div>
+              <span class="tag">The job ad</span>
+              <h3>Field Engineer – High Voltage / Gas-Insulated Switchgear Equipment</h3>
+              <p class="meta">GE Vernova · Verviers, Belgium · posted 23 October 2026 · Job ID R5056897</p>
+              <p style="margin-top:1.2rem">Installation, testing, commissioning and troubleshooting of high-voltage equipment, on site, with engineering teams, contractors and customers.</p>
+              <p><strong>Why this ad.</strong> It asks for what four years at RTE taught me: experience in electrical substations and maintenance, transformers and switchgear, reading drawings, strong safety awareness and autonomy on site. It is international, in English, and French is an advantage.</p>
+              <div class="links">
+                <a class="btn small" href="https://careers.gevernova.com/field-engineer-high-voltage-gas-insulated-switchgear-equipment-m-f/job/R5056897" target="_blank" rel="noopener">Read the ad ↗</a>
+                <a class="btn small ghost" href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener">Screenshot (30 Nov 2026)</a>
+              </div>
+            </div>
+            <a class="shot" href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener" aria-label="Open the screenshot of the GE Vernova job ad"><img src="career/job-ad-ge-vernova.jpg" alt="Screenshot of the GE Vernova job ad" width="1100" height="3060" loading="lazy"></a>
+          </div>
+        </article>
+
+        <div class="grid two">
+          <article class="card doc reveal">
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+            <h3>My CV</h3>
+            <p class="meta">In English · tailored to the GE Vernova ad</p>
+            <p style="margin-top:1rem">One page: substation field work, diagnostics and reports, safety and autonomy, in the order the ad asks for them.</p>
+            <a class="btn primary small" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">Download the CV (PDF) ↓</a>
+          </article>
+          <article class="card doc reveal">
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <h3>My cover letter</h3>
+            <p class="meta">In English · answering the ad point by point</p>
+            <p style="margin-top:1rem">Substations and HV equipment, measurements and fault finding, safety and autonomy on site, coordination.</p>
+            <a class="btn small" href="career/Cover_letter_Leo_Coquelle_Ilhe_GE_Vernova.pdf" target="_blank" rel="noopener">Read the letter (PDF) ↗</a>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <article class="card reveal">
+            <h4>Experience</h4>
+            <ul class="timeline">
+              <li><time>2026 →</time><div><strong>Engineering apprentice</strong><span>RTE, alongside ENSEEIHT</span></div></li>
+              <li><time>2022 – 2026</time><div><strong>Apprentice technician, specialised substation team</strong><span>RTE, Béziers</span></div></li>
+              <li><time>2020 – 2021</time><div><strong>Apprentice electrician</strong><span>Simon Frères, Béziers</span></div></li>
+            </ul>
+            <h4 style="margin-top:2rem">Skills</h4>
+            <ul class="skills">
+              <li>HV maintenance</li><li>Infrared thermography</li><li>Electrical drawings</li><li>HV safety procedures</li><li>Planning &amp; critical path</li><li>Supplier selection</li><li>Team coordination</li><li>French (native)</li><li>English (B2)</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h4>Education</h4>
+            <ul class="timeline">
+              <li><time>2026 – 2029</time><div><strong>Engineering degree (3EA), work-study</strong><span>ENSEEIHT, Toulouse INP</span></div></li>
+              <li><time>2024 – 2026</time><div><strong>BTS Systems Maintenance, option A</strong><span>Purple Campus, Béziers</span></div></li>
+              <li><time>2022 – 2024</time><div><strong>Vocational baccalaureate MSPC, with highest honours</strong><span>Purple Campus, Béziers</span></div></li>
+              <li><time>2021</time><div><strong>CAP Electrician</strong><span>Purple Campus, Béziers</span></div></li>
+              <li><time>2020</time><div><strong>One year of psychology</strong><span>Paul-Valéry University, Béziers</span></div></li>
+              <li><time>2019</time><div><strong>Technological baccalaureate, marketing</strong><span>Lycée Henri IV, Béziers</span></div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Elevator pitch video</h3><p class="meta">3 minutes · in English</p><p>Who I am today, a short look back, and where I'm going.</p></article>
+          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>LinkedIn</h3><p class="meta">Profile in English</p><p>My up-to-date profile, with my apprenticeship as current position.</p></article>
+          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>My Job Glasses interview 1</h3><p>Who I met, why, and what I learnt.</p></article>
+          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>My Job Glasses interview 2</h3><p>Who I met, why, and what I learnt.</p></article>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="tab-civic">
-    <h2>Civic Engagement</h2>
-    <p class="intro">40 hours of civic engagement, to be validated by semester 9.</p>
-    <div class="stack">
-      <div class="slot"><h3>Hours completed</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>Hours planned</h3><p>To be completed.</p></div>
+  <!-- ========== MOBILITY ========== -->
+  <section id="mobility" class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Mobility</h2>
+        <p>ENSEEIHT asks for 17 weeks abroad, to be validated by semester 9. Three international projects, each with the destination, my reasons, and how it fits with RTE.</p>
+      </div>
+      <div class="grid three">
+        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>First choice</h3><p>Destination, reasons, feasibility with RTE.</p></article>
+        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Second choice</h3><p>Destination, reasons, feasibility with RTE.</p></article>
+        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Third choice</h3><p>Destination, reasons, feasibility with RTE.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PASSIONS ========== -->
+  <section id="passions" class="block alt">
+    <div class="wrap">
+      <div class="head reveal"><h2>Passions</h2></div>
+      <div class="grid two">
+        <article class="card reveal">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 7M12 13l4 7M6 10l6-1 6 1"/></svg></div>
+          <h3>Martial arts</h3>
+          <p style="margin-top:.6rem">I train, and I'm also a teaching assistant: helping others learn the moves I'm still working on.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>Piano and chess</h3>
+          <p style="margin-top:.6rem">Two things that reward patience and practice, away from the substations.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CIVIC ENGAGEMENT ========== -->
+  <section id="civic" class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Civic Engagement</h2>
+        <p>40 hours of civic engagement, to be validated by semester 9.</p>
+      </div>
+      <div class="grid two">
+        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Hours completed</h3><p>What I did, where, and how many hours.</p></article>
+        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Hours planned</h3><p>What comes next, until semester 9.</p></article>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <svg viewBox="0 0 24 30" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
-    <line x1="12" y1="0" x2="12" y2="14"/>
-    <line x1="2" y1="14" x2="22" y2="14"/>
-    <line x1="6" y1="19" x2="18" y2="19"/>
-    <line x1="10" y1="24" x2="14" y2="24"/>
-  </svg>
-  <p>Last updated November 2026</p>
+<footer>
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Apprenticeships, projects, or just a question about high voltage.</p>
+    <div class="actions" style="margin-top:1.4rem">
+      <a class="btn primary" href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a>
+      <a class="btn" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">CV ↓</a>
+    </div>
+    <p class="small">Léo Coquelle Ilhe · Last updated November 2026</p>
+  </div>
 </footer>
 
 <script>
 (function () {
-  var root = document.documentElement;
-  var ids = ['welcome', 'projects', 'career', 'mobility', 'passions', 'civic'];
-  var tie = document.querySelector('.tie');
-  var nav = document.querySelector('nav');
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var top = document.querySelector('.top');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.top nav a'));
+  var nav = document.querySelector('.top nav');
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
 
-  /* Indicator lamps on every block */
-  Array.prototype.forEach.call(document.querySelectorAll('.slot'), function (el) {
-    var l = document.createElement('span');
-    l.className = 'lamp'; l.setAttribute('aria-hidden', 'true');
-    el.appendChild(l);
-  });
-
-  /* ---------- Dark mode toggle ---------- */
-  var btn = document.querySelector('.theme');
-  var sysDark = window.matchMedia('(prefers-color-scheme: dark)');
-  function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : sysDark.matches; }
-  function syncBtn() { btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
-  btn.addEventListener('click', function () {
-    var t = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', t);
-    try { localStorage.setItem('theme', t); } catch (e) {}
-    syncBtn();
-  });
-  if (sysDark.addEventListener) sysDark.addEventListener('change', syncBtn);
-  syncBtn();
-
-  /* ---------- Sparks ---------- */
-  var cv = document.getElementById('sparks');
-  var ctx = cv.getContext('2d');
-  var parts = [], pulses = [], running = false, last = 0;
-  function size() {
-    var dpr = window.devicePixelRatio || 1;
-    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  size();
-  function live() { return getComputedStyle(root).getPropertyValue('--live').trim() || '#C98A00'; }
-  function powered() { return !root.classList.contains('off'); }
-
-  function burst(x, y, n, speed) {
-    for (var i = 0; i < n; i++) {
-      var a = Math.random() * Math.PI * 2, v = speed * (0.35 + Math.random());
-      parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: 250 + Math.random() * 350 });
-    }
-    start();
-  }
-  function pulse(pts, stops, end) {
-    var segs = [], total = 0;
-    for (var i = 1; i < pts.length; i++) {
-      var d = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]);
-      segs.push(d); total += d;
-    }
-    pulses.push({ pts: pts, segs: segs, total: total, age: 0,
-      dur: Math.min(1400, Math.max(500, total / 1.4)),
-      stops: stops.map(function (s) { return { d: s, fired: false }; }), end: end });
-    start();
-  }
-  function at(p, dist) {
-    for (var i = 0; i < p.segs.length; i++) {
-      if (dist <= p.segs[i] || i === p.segs.length - 1) {
-        var k = p.segs[i] ? Math.min(1, dist / p.segs[i]) : 0;
-        return [p.pts[i][0] + (p.pts[i+1][0] - p.pts[i][0]) * k, p.pts[i][1] + (p.pts[i+1][1] - p.pts[i][1]) * k];
+  function onScroll() {
+    top.classList.toggle('scrolled', window.scrollY > 8);
+    var y = window.scrollY + window.innerHeight * 0.35, cur = 0;
+    sections.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = sections.length - 1;
+    links.forEach(function (a, i) {
+      var on = i === cur;
+      if (on && !a.classList.contains('on') && nav.scrollWidth > nav.clientWidth) {
+        nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
       }
-      dist -= p.segs[i];
-    }
-  }
-  function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  function stopAll() { parts = []; pulses = []; }
-  function frame(now) {
-    var dt = Math.min(40, now - last); last = now;
-    var sx = window.scrollX, sy = window.scrollY, col = live();
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.lineCap = 'round';
-    pulses = pulses.filter(function (p) {
-      p.age += dt;
-      var t = Math.min(1, p.age / p.dur), d = t * p.total, h = at(p, d);
-      ctx.save();
-      ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fillStyle = col;
-      ctx.beginPath(); ctx.arc(h[0] - sx, h[1] - sy, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-      if (Math.random() < 0.6) burst(h[0], h[1], 1, 0.08);
-      p.stops.forEach(function (s) { if (!s.fired && d >= s.d) { s.fired = true; burst(h[0], h[1], 9, 0.22); } });
-      if (t >= 1) { if (p.end) burst(h[0], h[1], 12, 0.2); return false; }
-      return true;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-    ctx.strokeStyle = col; ctx.lineWidth = 1.6;
-    parts = parts.filter(function (q) {
-      q.age += dt;
-      if (q.age >= q.life) return false;
-      q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.97; q.vy *= 0.97;
-      ctx.globalAlpha = 1 - q.age / q.life;
-      var x = q.x - sx, y = q.y - sy;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - q.vx * 18, y - q.vy * 18); ctx.stroke();
-      return true;
-    });
-    ctx.globalAlpha = 1;
-    if (parts.length || pulses.length) requestAnimationFrame(frame);
-    else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
 
-  /* Current pulse from the active bay down the feeder to earth */
-  function energise() {
-    if (calm.matches || !powered()) return;
-    var svg = document.querySelector('nav a[aria-current="page"] svg');
-    var sec = document.querySelector('section.shown');
-    if (!svg || !sec) return;
-    var sx = window.scrollX, sy = window.scrollY;
-    var r = svg.getBoundingClientRect(), t = tie.getBoundingClientRect();
-    var bx = r.left + r.width / 2 + sx, contact = r.top + r.height * 14 / 44 + sy;
-    var fx = t.left + 12 + sx, ty = t.bottom - 1 + sy;
-    burst(bx, contact, 14, 0.25);
-    var rem = parseFloat(getComputedStyle(root).fontSize);
-    var pts = [[bx, contact], [bx, ty], [fx, ty]];
-    var run = Math.abs(ty - contact) + Math.abs(bx - fx), stops = [], prevY = ty;
-    Array.prototype.forEach.call(sec.querySelectorAll('.slot'), function (el) {
-      var jy = el.getBoundingClientRect().top + sy + 1.35 * rem + 1;
-      run += jy - prevY; prevY = jy; stops.push(run);
-    });
-    var earth = document.querySelector('footer svg').getBoundingClientRect();
-    pts.push([fx, earth.top + sy + earth.height * 14 / 30]);
-    pulse(pts, stops, true);
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add('seen'); });
   }
-
-  /* ---------- Main breaker ---------- */
-  var brk = document.querySelector('.breaker');
-  function contactPoint() {
-    var s = brk.querySelector('svg').getBoundingClientRect();
-    return [s.left + s.width * 30 / 72 + window.scrollX, s.top + s.height * 22 / 60 + window.scrollY];
-  }
-  function powerOn(animate) {
-    root.classList.remove('off');
-    brk.setAttribute('aria-pressed', 'true'); brk.title = 'Main breaker: switch off';
-    if (animate && !calm.matches) {
-      var c = contactPoint();
-      burst(c[0], c[1], 18, 0.3);
-      setTimeout(energise, 450);
-    }
-  }
-  function powerOff() {
-    root.classList.add('off');
-    brk.setAttribute('aria-pressed', 'false'); brk.title = 'Main breaker: locked out, click to switch on';
-    stopAll();
-    var c = contactPoint();
-    if (!calm.matches) burst(c[0], c[1], 8, 0.15);
-  }
-  brk.addEventListener('click', function () { if (powered()) powerOff(); else powerOn(true); });
-  if (!powered()) brk.setAttribute('aria-pressed', 'false');
-
-  /* ---------- Tabs ---------- */
-  function place() {
-    var a = document.querySelector('nav a[aria-current="page"] svg');
-    if (!a) return;
-    var x = a.getBoundingClientRect().left + 12 - tie.getBoundingClientRect().left;
-    tie.style.setProperty('--bx', Math.max(12, Math.min(x, tie.clientWidth)) + 'px');
-  }
-  function show(scroll) {
-    var id = location.hash.slice(1);
-    if (ids.indexOf(id) < 0) id = 'welcome';
-    ids.forEach(function (s) {
-      document.getElementById('tab-' + s).classList.toggle('shown', s === id);
-      var a = document.querySelector('nav a[href="#' + s + '"]');
-      if (s === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-    var cur = document.querySelector('nav a[aria-current="page"]');
-    if (nav.scrollWidth > nav.clientWidth) {
-      var li = cur.parentNode;
-      nav.scrollLeft = li.offsetLeft - nav.offsetLeft - (nav.clientWidth - li.offsetWidth) / 2;
-    }
-    if (scroll) window.scrollTo(0, 0);
-    place();
-  }
-
-  window.addEventListener('hashchange', function () { show(false); stopAll(); setTimeout(energise, 200); });
-  window.addEventListener('resize', function () { size(); place(); });
-  nav.addEventListener('scroll', place, { passive: true });
-  if (document.fonts) document.fonts.ready.then(place);
-  show(true);
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      window.scrollTo(0, 0); place();
-      if (!powered()) setTimeout(function () { powerOn(true); }, 600);
-    }, 0);
-  });
 })();
 </script>
 </body>
