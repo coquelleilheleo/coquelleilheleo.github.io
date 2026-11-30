@@ -187,6 +187,8 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
 .js .reveal .stamp { opacity: 0; transform: rotate(-12deg) scale(1.7); transition: opacity .25s ease-in .2s, transform .35s cubic-bezier(.5, 0, .2, 1.4) .2s; }
 .js .reveal.seen .stamp { opacity: .9; transform: rotate(-5deg); }
 
+.civic { max-width: 44rem; }
+
 /* Passions */
 .hobbies { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
 .hobbies h3 + p { margin-top: .7rem; }
@@ -478,8 +480,8 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
       <div class="hobbies reveal">
         <div>
           <div class="entry">
-            <h3>Krav Maga and kickboxing</h3>
-            <p>More than five years of both. Krav Maga in my father's association, kickboxing in another club. I'm also a teaching assistant.</p>
+            <h3>Kickboxing and Krav Maga</h3>
+            <p>More than five years. Kickboxing is where I train. In Krav Maga I'm mostly on the other side: I assist my father during the classes of his association.</p>
           </div>
           <div class="entry">
             <h3>Chess</h3>
@@ -500,7 +502,13 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
     <!-- ========== CIVIC ENGAGEMENT ========== -->
     <section class="bay" id="civic">
       <header class="bay-head"><svg class="sw" viewBox="0 0 64 24" aria-hidden="true"><path class="in" d="M0 12H20"/><path class="blade" d="M20 12H44"/><path class="out" d="M44 12H64"/><circle cx="20" cy="12" r="3"/><circle cx="44" cy="12" r="3"/></svg><h2>Civic Engagement</h2></header>
-      <div class="reveal"><span class="stamp">In progress</span></div>
+      <div class="reveal civic">
+        <table class="tbl">
+          <tr><th scope="row">Ongoing</th><td><b>Teaching assistant, Krav Maga association</b><span>Volunteer. I assist my father during the classes.</span></td></tr>
+          <tr><th scope="row">2026</th><td><b>The Trial of King Kong</b><span>ENSEEIHT integration week. An interactive play on diversity and inclusion, with the audience as the court.</span></td></tr>
+          <tr><th scope="row">2026</th><td><b>Clean Walk</b><span>ENSEEIHT integration week.</span></td></tr>
+        </table>
+      </div>
     </section>
   </div>
 </main>
