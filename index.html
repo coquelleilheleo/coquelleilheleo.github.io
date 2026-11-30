@@ -119,6 +119,17 @@ strong { color: var(--ink); font-weight: 600; }
 .star ul { margin: 0; padding-left: 1.1rem; }
 .star li + li { margin-top: .3rem; }
 
+/* Photos */
+.pic { display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.pic:hover img { transform: scale(1.02); }
+.pic.tall { margin-top: 1.4rem; height: 24rem; }
+.pic.tall img { object-position: 50% 62%; }
+.feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+.feature .pic { aspect-ratio: 4 / 3; }
+.feature .pill { display: inline-block; font: 500 .7rem/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .35rem .6rem; margin-top: .4rem; }
+#passions .grid { align-items: start; }
+
 /* Coming soon */
 .soon { border-style: dashed; background: transparent; }
 .soon h3 { color: var(--muted); }
@@ -161,7 +172,8 @@ footer .small { font-size: .85rem; margin-top: 2.5rem; }
 @media (max-width: 52rem) {
   .top .btn { display: none; }
   .top nav ul { justify-content: flex-start; }
-  .about, .ad, .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .about, .ad, .feature, .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .feature { gap: 1.4rem; }
   .about { gap: 2rem; }
 }
 @media (max-width: 34rem) {
@@ -280,10 +292,17 @@ footer .small { font-size: .85rem; margin-top: 2.5rem; }
           </dl>
         </article>
 
-        <div class="grid two">
-          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Current apprenticeship mission</h3><p class="meta">Company · RTE · 2026 –</p><p>My mission as an ENSEEIHT apprentice, told in STAR.</p></article>
-          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>ENSEEIHT projects</h3><p class="meta">School · ENSEEIHT</p><p>My engineering school projects, told in STAR.</p></article>
-        </div>
+        <article class="card project feature reveal">
+          <a class="pic" href="images/training-transformer.jpg" target="_blank" rel="noopener"><img src="images/training-transformer.jpg" alt="Training transformer in the workshop, with a window showing its copper windings" width="1400" height="1050" loading="lazy"></a>
+          <div>
+            <span class="tag">Company · RTE</span>
+            <h3>Training transformer</h3>
+            <p class="meta">Current apprenticeship mission · RTE · 2026 –</p>
+            <p style="margin-top:1rem">My current mission at RTE: a training transformer, fitted with a window so the windings can be seen from outside.</p>
+            <span class="pill">Full STAR write-up coming soon</span>
+          </div>
+        </article>
+        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>ENSEEIHT projects</h3><p class="meta">School · ENSEEIHT</p><p>My engineering school projects, told in STAR.</p></article>
       </div>
     </div>
   </section>
@@ -395,7 +414,8 @@ footer .small { font-size: .85rem; margin-top: 2.5rem; }
         <article class="card reveal">
           <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
           <h3>Piano and chess</h3>
-          <p style="margin-top:.6rem">Two things that reward patience and practice, away from the substations.</p>
+          <p style="margin-top:.6rem">Two things that reward patience and practice, away from the substations. Or not that far away: a game right next to one.</p>
+          <a class="pic tall" href="images/chess.jpg" target="_blank" rel="noopener"><img src="images/chess.jpg" alt="Léo playing chess with a colleague at an outdoor table next to a high-voltage substation" width="900" height="1200" loading="lazy"></a>
         </article>
       </div>
     </div>
