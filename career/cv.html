@@ -3,139 +3,138 @@
 <head>
 <meta charset="utf-8">
 <title>Léo Coquelle Ilhe · CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  width: 210mm; min-height: 297mm;
-  font: 400 9.6pt/1.42 "Segoe UI", Arial, sans-serif;
-  color: #1C2630;
-  display: grid; grid-template-columns: 62mm 1fr;
+  width: 210mm; min-height: 297mm; padding: 12mm 16mm 9mm;
+  font: 400 9.25pt/1.36 "Source Serif 4", Georgia, serif; color: #222B34;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-aside { background: #1C252D; color: #E3E8EB; padding: 14mm 7mm 12mm 9mm; }
-main { padding: 13mm 11mm 10mm 10mm; }
-aside h2, main h2 {
-  font: 700 9pt/1 "Segoe UI", Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase;
-  margin: 0 0 2.2mm; padding-bottom: 1.4mm;
-}
-aside h2 { color: #E3A82A; border-bottom: 1px solid #4A5661; margin-top: 5.5mm; }
-aside h2:first-of-type { margin-top: 0; }
-main h2 { color: #1C2630; border-bottom: 1.5px solid #C98A00; margin-top: 5.5mm; }
-aside p, aside ul { margin: 0; font-size: 9pt; }
-aside ul { padding-left: 3.6mm; }
-aside li + li { margin-top: .9mm; }
-aside .k { color: #97A3AD; font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; margin: 2.6mm 0 .8mm; }
-aside a { color: #E3E8EB; text-decoration: none; }
-img.photo { width: 30mm; height: 37.5mm; object-fit: cover; border: 1.5px solid #E3A82A; border-radius: 2px; display: block; margin-bottom: 6mm; }
-h1 { font: 700 23pt/1 "Segoe UI Semibold", "Segoe UI", Arial, sans-serif; margin: 0; letter-spacing: -.01em; }
-.title { color: #A86F00; font-size: 11pt; font-weight: 600; margin: 1.6mm 0 3mm; }
-.summary { margin: 0; }
-.match { margin: 2mm 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
-.match li { border: 1px solid #D6DCE0; border-left: 2.5px solid #C98A00; padding: 1.6mm 2mm; font-size: 8.6pt; line-height: 1.3; }
-.match b { display: block; font-size: 8.8pt; }
-.job { margin-top: 3mm; }
-.job h3 { font-size: 10pt; margin: 0; }
-.job .meta { color: #56626D; font-size: 8.6pt; font-style: italic; margin: .4mm 0 1mm; }
-.job ul { margin: 0; padding-left: 4mm; }
-.job li + li { margin-top: .6mm; }
-.edu { display: grid; grid-template-columns: 22mm 1fr; gap: 1.2mm 3mm; margin-top: 2mm; }
-.edu b { color: #A86F00; font-weight: 600; }
-.edu span small { display: block; color: #56626D; font-size: 8.6pt; }
-.todo { background: #FFF3C4; outline: 1px dashed #C98A00; color: #1C2630; }
+header { display: grid; grid-template-columns: 1fr 25mm; gap: 8mm; align-items: end; padding-bottom: 4mm; border-bottom: 1.2pt solid #16202A; }
+h1 { font: 700 32pt/.95 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; color: #16202A; margin: 0; }
+.title { font: 600 13pt/1.2 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .04em; color: #B52E18; margin: 2mm 0 3.4mm; }
+.contact { font: 500 10.4pt/1.5 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .03em; color: #48525C; margin: 0; }
+.contact a { color: inherit; text-decoration: none; }
+img.photo { width: 25mm; height: 31.25mm; object-fit: cover; display: block; }
+.profile { margin: 4mm 0 0; font-size: 9.7pt; line-height: 1.4; }
+h2 { display: flex; align-items: center; gap: 3mm; margin: 4.6mm 0 0; font: 700 10.4pt/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #16202A; }
+h2::after { content: ""; flex: 1; height: .5pt; background: #9AA3AB; }
+.row { display: grid; grid-template-columns: 27mm 1fr; gap: 0 5mm; margin-top: 2.1mm; }
+.when { font: 600 10pt/1.36 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .02em; color: #16202A; }
+h3 { font: 600 9.6pt/1.36 "Source Serif 4", Georgia, serif; color: #16202A; margin: 0; }
+h3 span { font-weight: 400; color: #48525C; }
+p { margin: 0; }
+ul { margin: .9mm 0 0; padding-left: 4mm; }
+li + li { margin-top: .5mm; }
+.tight .row { margin-top: 1.4mm; }
 </style>
 </head>
 <body>
-<aside>
-  <img class="photo" src="../photo.jpg" alt="">
-  <h2>Contact</h2>
-  <p><a href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a></p>
-  <p><a href="https://coquelleilheleo.github.io">coquelleilheleo.github.io</a></p>
-  <p>Toulouse &amp; Béziers, France</p>
-  <p>Ready to travel</p>
-
-  <h2>Skills</h2>
-  <p class="k">High voltage</p>
-  <ul>
-    <li>Preventive &amp; corrective maintenance of HV substation equipment</li>
-    <li>Circuit breakers, disconnectors, power transformers, instrument transformers</li>
-    <li>Infrared thermography, fault finding</li>
-    <li>Reading electrical drawings &amp; schematics</li>
-  </ul>
-  <p class="k">Safety</p>
-  <ul><li>HV safety rules and work procedures</li></ul>
-  <p class="k">Project</p>
-  <ul>
-    <li>Planning, critical path</li>
-    <li>Quotes, supplier selection</li>
-    <li>Coordinating contractors on site</li>
-  </ul>
-
-  <h2>Award</h2>
-  <p><strong>Apprenticeship Award, 2nd prize</strong></p>
-  <p class="k" style="text-transform:none;letter-spacing:0;margin-top:.6mm">Société des membres de la Légion d'honneur, 2026</p>
-
-  <h2>Languages</h2>
-  <ul><li>French: native</li><li>English: B2</li></ul>
-
-  <h2>Interests</h2>
-  <ul>
-    <li>Martial arts: teaching assistant in a club</li>
-    <li>Piano</li>
-    <li>Chess</li>
-  </ul>
-</aside>
-
-<main>
-  <h1>Léo Coquelle Ilhe</h1>
-  <p class="title">Engineering apprentice · High-voltage substations</p>
-  <p class="summary">Electrical engineering apprentice at ENSEEIHT (Toulouse INP) with four years in a specialised high-voltage substation maintenance team at RTE, France's transmission system operator. Hands-on with HV equipment, testing and diagnostics, used to strict safety procedures and to working autonomously on site.</p>
-  <ul class="match">
-    <li><b>Substation field work</b>4 years of maintenance on live-network HV equipment</li>
-    <li><b>Diagnostics &amp; reports</b>Thermography, fault finding, intervention reports</li>
-    <li><b>Safety &amp; autonomy</b>HV work procedures, travelling between sites</li>
-  </ul>
-
-  <h2>Professional experience</h2>
-  <div class="job">
-    <h3>Engineering apprentice · RTE</h3>
-    <p class="meta">2026 – present · work-study with ENSEEIHT</p>
-    <ul><li>Continuing with RTE alongside the engineering degree, on a power transformer project.</li></ul>
+<header>
+  <div>
+    <h1>Léo Coquelle Ilhe</h1>
+    <p class="title">Engineering apprentice, high-voltage substations</p>
+    <p class="contact"><a href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a> &nbsp;·&nbsp; <a href="https://coquelleilheleo.github.io">coquelleilheleo.github.io</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/leo-coquelle-ilhe/">linkedin.com/in/leo-coquelle-ilhe</a><br>Toulouse and Béziers, France &nbsp;·&nbsp; Ready to travel</p>
   </div>
-  <div class="job">
-    <h3>Apprentice technician, specialised substation maintenance team · RTE</h3>
-    <p class="meta">2022 – 2026 · Béziers, with regular travel across the area's substations</p>
+  <img class="photo" src="../photo.jpg" alt="">
+</header>
+
+<p class="profile">Electrical engineering apprentice at ENSEEIHT (Toulouse INP) and at RTE, France's transmission system operator. Before that, four years as an apprentice technician in one of RTE's specialised substation maintenance teams: circuit breakers, disconnectors, transformers, infrared thermography.</p>
+
+<h2>Experience</h2>
+<div class="row">
+  <div class="when">2026 – present</div>
+  <div>
+    <h3>Engineering apprentice <span>· RTE, work-study with ENSEEIHT</span></h3>
+    <p>Current mission: a training transformer, fitted with a window that shows the windings.</p>
+  </div>
+</div>
+<div class="row">
+  <div class="when">2022 – 2026</div>
+  <div>
+    <h3>Apprentice technician, specialised substation maintenance team <span>· RTE, Béziers</span></h3>
     <ul>
-      <li>Carried out preventive and corrective maintenance on circuit breakers, disconnectors, power transformers and instrument transformers.</li>
-      <li>Ran infrared thermography inspections: set up the camera, located hot spots, wrote the intervention reports.</li>
-      <li>Applied HV safety rules and work procedures on every intervention, in a team moving between substations.</li>
-      <li>Result: offered a permanent position at the end of my BTS; chose to go on to an engineering degree, with RTE's support.</li>
+      <li>Preventive and corrective maintenance of circuit breakers, disconnectors, power transformers and instrument transformers, across the substations of the area.</li>
+      <li>Infrared thermography inspections: set up the camera, located hot spots, wrote the intervention reports.</li>
+      <li>Worked from electrical drawings, under HV safety rules and work procedures, in a team travelling between substations.</li>
+      <li>RTE offered me a permanent position after my BTS. I chose an engineering degree instead, with RTE's support.</li>
     </ul>
   </div>
-  <div class="job">
-    <h3>Site lead · BTS final project</h3>
-    <p class="meta">2026 · Systems Maintenance</p>
+</div>
+<div class="row">
+  <div class="when">2026</div>
+  <div>
+    <h3>Site lead <span>· BTS final project</span></h3>
     <ul>
       <li>Led the full replacement of motor-driven fans, motor pumps, cabling and protection devices.</li>
-      <li>Planned the work and its critical path, drew up quotes, selected suppliers, coordinated the contractors on site.</li>
-      <li>Result: delivered within the operational constraints, with congratulations from the Works Manager.</li>
+      <li>Planned the work and its critical path, drew up the quotes, selected the suppliers, coordinated the contractors on site.</li>
+      <li>Delivered within the operational constraints, with the congratulations of the Works Manager.</li>
     </ul>
   </div>
-  <div class="job">
-    <h3>Apprentice electrician · Simon Frères</h3>
-    <p class="meta">2020 – 2021 · Béziers</p>
-    <ul><li>General electrical installations: the job that made me choose this field.</li></ul>
+</div>
+<div class="row">
+  <div class="when">2020 – 2021</div>
+  <div>
+    <h3>Apprentice electrician <span>· Simon Frères, Béziers</span></h3>
+    <p>General electrical installations. The job that made me choose this field.</p>
   </div>
+</div>
 
-  <h2>Education</h2>
-  <div class="edu">
-    <b>2026 – 2029</b><span>Engineering degree, Electrical Engineering &amp; Automation (3EA), work-study<small>ENSEEIHT · Toulouse INP</small></span>
-    <b></b><span>Electronics project: impedance measuring device</span>
-    <b>2024 – 2026</b><span>BTS Systems Maintenance, with highest honours<small>Purple Campus, Béziers</small></span>
-    <b>2022 – 2024</b><span>Vocational baccalaureate MSPC, with highest honours<small>Purple Campus, Béziers</small></span>
-    <b>2021</b><span>CAP Electrician<small>Purple Campus, Béziers</small></span>
+<h2>Education</h2>
+<div class="tight">
+  <div class="row">
+    <div class="when">2026 – 2029</div>
+    <div><h3>Engineering degree, Electrical Engineering and Automation (3EA), work-study <span>· ENSEEIHT, Toulouse INP</span></h3><p>Electronics project: an impedance measuring device.</p></div>
   </div>
-</main>
+  <div class="row">
+    <div class="when">2024 – 2026</div>
+    <div><h3>BTS Systems Maintenance, with highest honours <span>· Purple Campus, Béziers</span></h3></div>
+  </div>
+  <div class="row">
+    <div class="when">2022 – 2024</div>
+    <div><h3>Vocational baccalaureate MSPC, with highest honours <span>· Purple Campus, Béziers</span></h3></div>
+  </div>
+  <div class="row">
+    <div class="when">2021</div>
+    <div><h3>CAP Electrician <span>· Purple Campus, Béziers</span></h3></div>
+  </div>
+</div>
+
+<h2>Skills</h2>
+<div class="tight">
+  <div class="row">
+    <div class="when">High voltage</div>
+    <div>Maintenance of circuit breakers, disconnectors, power and instrument transformers. Infrared thermography, fault finding. Reading electrical drawings and schematics.</div>
+  </div>
+  <div class="row">
+    <div class="when">Safety</div>
+    <div>HV safety rules and work procedures.</div>
+  </div>
+  <div class="row">
+    <div class="when">Project</div>
+    <div>Planning and critical path, quotes and supplier selection, coordinating contractors on site.</div>
+  </div>
+  <div class="row">
+    <div class="when">Languages</div>
+    <div>French (native), English (B2).</div>
+  </div>
+</div>
+
+<h2>Award and interests</h2>
+<div class="tight">
+  <div class="row">
+    <div class="when">2026</div>
+    <div><h3>Apprenticeship Award, 2nd prize <span>· Société des membres de la Légion d'honneur</span></h3></div>
+  </div>
+  <div class="row">
+    <div class="when">Interests</div>
+    <div>Krav Maga and kickboxing for more than five years (teaching assistant), chess (1200 Elo), piano.</div>
+  </div>
+</div>
 </body>
 </html>
