@@ -122,8 +122,6 @@ a.print { cursor: zoom-in; }
 .bay.on .sw .out { stroke: var(--red); transition-delay: .65s; }
 .bay.on .sw circle:last-of-type { stroke: var(--red); transition-delay: .6s; }
 h2 { margin: 0; font: 700 clamp(2.1rem, 5.5vw, 3.2rem)/1 var(--cond); letter-spacing: .01em; text-transform: uppercase; color: var(--ink); }
-.js .bay h2 { opacity: 0; transform: translateX(-14px); transition: opacity .6s var(--ease) .55s, transform .6s var(--ease) .55s; }
-.js .bay.on h2 { opacity: 1; transform: none; }
 h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap: balance; }
 .meta { font: 500 1.05rem/1.4 var(--cond); letter-spacing: .03em; color: var(--muted); margin: .35rem 0 0; }
 .sub { display: flex; align-items: center; gap: .9rem; margin: 4rem 0 1.6rem; font: 600 1rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
@@ -197,6 +195,8 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
 .talk { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
 .talk p { margin-top: 1.1rem; }
 .talk .print { --r: -1.2deg; }
+.talk + .talk { margin-top: 2.8rem; padding-top: 2.8rem; border-top: 1px solid var(--rule); }
+.talk + .talk .print { --r: 1.3deg; }
 
 /* Sections still being written */
 .stamp { display: inline-block; padding: .5rem 1.1rem .42rem; border: 3px double var(--red); border-radius: 5px; color: var(--red); font: 700 1.5rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; transform: rotate(-5deg); opacity: .9; }
@@ -243,7 +243,7 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .js .reveal, .js .bay h2 { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
   .shot:hover img { transform: none; }
   .bus i::after, .sw .spark { display: none; }
 }
@@ -484,6 +484,16 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
           <p><strong>What I took away:</strong> the army needs every kind of engineer, civil, mechanical, and electrical too.</p>
         </div>
         <a class="print" data-zoom href="career/job-glasses-1.jpg"><img src="career/job-glasses-1.jpg" alt="My Job Glasses booking confirmation: phone meeting with Commandant Tarak, French Army, 28 November 2026 at 15:30" width="1290" height="605" loading="lazy"></a>
+      </div>
+      <div class="talk reveal">
+        <div>
+          <h3>David, French Navy</h3>
+          <p class="meta">Head of the weapons office, training division, Force d'action navale, Brest · 30 November 2026 · by phone</p>
+          <p>Still in the military sector, this time to see how electrical engineering carries over to the navy.</p>
+          <p>From his profile I expected someone who sizes the equipment on board ships, electrical equipment included. That is not his job: his mission is closer to auditing and performance.</p>
+          <p><strong>What I took away:</strong> how he works, from his side, with engineers whose fields are close to mine.</p>
+        </div>
+        <a class="print" data-zoom href="career/job-glasses-2.jpg"><img src="career/job-glasses-2.jpg" alt="My Job Glasses booking confirmation: phone meeting with David, head of the weapons office, training division, Force d'action navale, Brest, French Navy, 30 November 2026 at 18:30" width="1290" height="677" loading="lazy"></a>
       </div>
     </section>
 
