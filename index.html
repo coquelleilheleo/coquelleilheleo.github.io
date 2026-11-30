@@ -1,362 +1,265 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Léo Coquelle Ilhe | e-Portfolio</title>
 <meta name="description" content="e-Portfolio of Léo Coquelle Ilhe, electrical engineering apprentice at ENSEEIHT and RTE.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F4F1E9">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Léo Coquelle Ilhe | e-Portfolio">
 <meta property="og:description" content="Electrical engineering apprentice at ENSEEIHT, with four years in a high-voltage substation team at RTE.">
 <meta property="og:url" content="https://coquelleilheleo.github.io/">
 <meta property="og:image" content="https://coquelleilheleo.github.io/photo.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F7490'/%3E%3Cpath d='M5 16c3.7-11 7.3-11 11 0s7.3 11 11 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>
-(function () {
-  var r = document.documentElement;
-  r.classList.add('js');
-  try { if (localStorage.getItem('theme') === 'dark') r.setAttribute('data-theme', 'dark'); } catch (e) {}
-})();
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316202A'/%3E%3Cpath d='M4 20h8M21 20h7' stroke='%23F4F1E9' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M12 20l9-9' stroke='%23CF3A22' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Caveat:wght@600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  color-scheme: light;
-  --bg: #FFFFFF;
-  --soft: #F5F7F9;
-  --card: #FFFFFF;
-  --ink: #0F151C;
-  --text: #3A4450;
-  --muted: #5E6975;
-  --line: #E2E7EB;
-  --accent: #0F7490;
-  --accent-strong: #0B5D74;
-  --accent-soft: #E6F2F5;
-  --on-accent: #FFFFFF;
-  --glow: rgba(15, 116, 144, .09);
-  --hover-line: #9CC6D2;
-  --dash: #C3CCD4;
-  --shadow: 0 1px 2px rgba(15, 21, 28, .04), 0 14px 34px -14px rgba(15, 21, 28, .16);
-  --bar: rgba(255, 255, 255, .82);
-  --radius: 16px;
+  --paper: #F4F1E9;
+  --paper-2: #EAE6DB;
+  --white: #FFFDF8;
+  --ink: #16202A;
+  --text: #2B353F;
+  --muted: #666E77;
+  --rule: rgba(22, 32, 42, .2);
+  --red: #CF3A22;
+  --red-ink: #B52E18;
   --ease: cubic-bezier(.2, .7, .2, 1);
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0B1015;
-  --soft: #0F161D;
-  --card: #131B23;
-  --ink: #F1F4F6;
-  --text: #B7C1CA;
-  --muted: #8A97A3;
-  --line: #232E39;
-  --accent: #4CC2DC;
-  --accent-strong: #7AD3E7;
-  --accent-soft: rgba(76, 194, 220, .13);
-  --on-accent: #06222B;
-  --glow: rgba(76, 194, 220, .10);
-  --hover-line: #2F6675;
-  --dash: #364452;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -16px rgba(0, 0, 0, .65);
-  --bar: rgba(11, 16, 21, .78);
+  --sym: 64px;
+  --gap: 1.25rem;
+  --cond: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --hand: "Caveat", "Segoe Print", cursive;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; scrollbar-gutter: stable; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 html:has(dialog[open]) { overflow: hidden; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 400 1.0625rem/1.7 "Inter", "Segoe UI", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-::selection { background: var(--accent); color: var(--on-accent); }
-a { color: var(--accent); text-underline-offset: .18em; }
-.mono { font-family: "JetBrains Mono", Consolas, monospace; }
-.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
-.skip { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--ink); color: var(--bg); padding: .6rem .9rem; border-radius: 8px; font-size: .9rem; text-decoration: none; transition: top .2s; }
-.skip:focus { top: .7rem; }
-
-/* ---------- Top bar ---------- */
-.top {
-  position: sticky; top: 0; z-index: 10;
-  background: var(--bar);
-  backdrop-filter: saturate(1.5) blur(14px);
-  -webkit-backdrop-filter: saturate(1.5) blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: border-color .3s, box-shadow .3s;
-}
-.top.scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px -18px rgba(15, 21, 28, .35); }
-.top .wrap { display: flex; align-items: center; gap: 1rem; height: 4rem; }
-.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
-.logo { font: 700 1.05rem/1 "Space Grotesk", sans-serif; color: var(--ink); text-decoration: none; letter-spacing: .02em; padding: .4rem .2rem; }
-.logo span { color: var(--accent); }
-.top nav { flex: 1; overflow-x: auto; scrollbar-width: none; }
-.top nav::-webkit-scrollbar { display: none; }
-.top nav ul { position: relative; display: flex; width: max-content; margin: 0 auto; gap: .25rem; list-style: none; padding: 0; }
-.top nav a {
-  position: relative; z-index: 1;
-  display: block; padding: .5rem .75rem; border-radius: 8px;
-  font: 400 .86rem/1 "JetBrains Mono", Consolas, monospace;
-  color: var(--muted); text-decoration: none; white-space: nowrap;
-  transition: color .25s;
-}
-.top nav a:hover { color: var(--ink); }
-.top nav a.on { color: var(--accent); }
-.ind { position: absolute; left: 0; top: 0; height: 100%; width: 0; border-radius: 8px; background: var(--accent-soft); opacity: 0; pointer-events: none; transition: transform .45s var(--ease), width .45s var(--ease), opacity .3s; }
-.icon-btn { flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s, transform .2s var(--ease), color .2s; }
-.icon-btn:hover { border-color: var(--ink); }
-.icon-btn:active { transform: scale(.94); }
-.icon-btn svg { grid-area: 1 / 1; transition: transform .5s var(--ease), opacity .3s; }
-.icon-btn .sun { opacity: 0; transform: rotate(-90deg) scale(.4); }
-[data-theme="dark"] .icon-btn .sun { opacity: 1; transform: none; }
-[data-theme="dark"] .icon-btn .moon { opacity: 0; transform: rotate(90deg) scale(.4); }
-
-.btn {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .75rem 1.2rem; border-radius: 10px;
-  font: 500 .9rem/1 "JetBrains Mono", Consolas, monospace;
-  text-decoration: none; white-space: nowrap;
-  border: 1px solid var(--line); color: var(--ink); background: var(--card);
-  transition: border-color .2s, background .2s, color .2s, transform .2s var(--ease), box-shadow .2s;
-}
-.btn:hover { border-color: var(--ink); }
-.btn:active { transform: scale(.97); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 8px 20px -10px var(--accent); }
-.btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); box-shadow: 0 12px 24px -10px var(--accent); }
-.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
-.btn.ghost:hover { color: var(--ink); border-color: transparent; }
-.btn.small { padding: .55rem .85rem; font-size: .8rem; border-radius: 8px; }
-.btn .arr { display: inline-block; transition: transform .3s var(--ease); }
-.btn:hover .arr.d { transform: translateY(3px); }
-.btn:hover .arr.u { transform: translateY(-3px); }
-.btn:hover .arr.ne { transform: translate(2px, -2px); }
-.btn:hover .arr.r { transform: translateX(3px); }
-.top .btn { flex: none; }
-a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* ---------- Hero (Welcome) ---------- */
-.hero-band { position: relative; overflow: hidden; }
-.hero-band::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60rem 28rem at 50% -8rem, var(--glow), transparent 70%); pointer-events: none; }
-.waves { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(84px, 16vh, 160px); overflow: hidden; pointer-events: none; opacity: .5;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
-.waves svg { display: block; width: max(200%, 1700px); height: 100%; animation: drift 40s linear infinite; }
-.waves path { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.waves path:nth-child(2) { opacity: .55; }
-.waves path:nth-child(3) { opacity: .3; }
-@keyframes drift { to { transform: translateX(-50%); } }
-
-.hero { min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); display: grid; place-items: center; text-align: center; padding: 3rem 1.5rem 5rem; position: relative; }
-.portrait { position: relative; width: 10rem; height: 12.5rem; margin: 0 auto 1.9rem; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 18px 40px -14px rgba(15, 21, 28, .35); }
-.portrait::after { content: ""; position: absolute; inset: -8px; border-radius: 27px; border: 1px solid var(--line); }
-.eyebrow { font: 500 .78rem/1.4 "JetBrains Mono", Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
-.hero h1 { font: 700 clamp(2.5rem, 9vw, 5.2rem)/1.02 "Space Grotesk", sans-serif; letter-spacing: -.035em; color: var(--ink); margin: 0; }
-.hero h1 .word { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .12em .04em .16em; margin: -.12em -.04em -.16em; }
-.hero h1 .word > span { display: inline-block; animation: up 1s var(--ease) backwards; }
-.hero h1 .word:nth-child(1) > span { animation-delay: .22s; }
-.hero h1 .word:nth-child(2) > span { animation-delay: .3s; }
-.hero h1 .word:nth-child(3) > span { animation-delay: .38s; }
-.hero .lead { font-size: clamp(1.1rem, 2.6vw, 1.4rem); line-height: 1.45; max-width: 36rem; margin: 1.3rem auto 2.1rem; color: var(--text); text-wrap: balance; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
-.rise { animation: rise .9s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 90ms + 60ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes up { from { transform: translateY(110%); } to { transform: none; } }
-.down { position: absolute; bottom: 1.4rem; left: 50%; margin-left: -10px; color: var(--muted); animation: bob 2.4s ease-in-out infinite; }
-@keyframes bob { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(6px); opacity: .45; } }
-
-/* ---------- Sections ---------- */
-.block { padding: 6.5rem 0; border-top: 1px solid var(--line); }
-.block.alt { background: var(--soft); }
-.head { max-width: 40rem; margin: 0 auto 3.2rem; text-align: center; }
-.kicker { font: 500 .76rem/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .2em; color: var(--accent); margin: 0 0 1.1rem; display: inline-flex; align-items: center; gap: .7rem; }
-.kicker::before, .kicker::after { content: ""; width: 1.6rem; height: 1px; background: currentColor; opacity: .45; }
-.kicker i { font-style: normal; color: var(--muted); }
-.head h2 { font: 700 clamp(2.1rem, 5.4vw, 3rem)/1.08 "Space Grotesk", sans-serif; letter-spacing: -.03em; color: var(--ink); margin: 0 0 .9rem; text-wrap: balance; }
-.head p { margin: 0; color: var(--muted); text-wrap: balance; }
-.head p.kicker { margin: 0 0 1.1rem; color: var(--accent); }
-h3 { font: 600 1.3rem/1.25 "Space Grotesk", sans-serif; color: var(--ink); margin: 0; letter-spacing: -.015em; text-wrap: balance; }
-h4 { font: 500 .78rem/1.4 "JetBrains Mono", Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.2rem; }
-.meta { font: 400 .82rem/1.5 "JetBrains Mono", Consolas, monospace; color: var(--muted); margin: .4rem 0 0; }
-p { margin: 0 0 1rem; }
+body { margin: 0; background: var(--paper); color: var(--text); font: 400 1.125rem/1.65 var(--serif); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ink); color: var(--paper); }
+a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .2em; transition: color .2s; }
+a:hover { color: var(--red-ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+p { margin: 0 0 1rem; max-width: 42rem; }
 p:last-child { margin-bottom: 0; }
 strong { color: var(--ink); font-weight: 600; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--ink); color: var(--paper); padding: .6rem .9rem; font: 600 1rem var(--cond); text-decoration: none; transition: top .2s; }
+.skip:focus { top: .7rem; color: var(--paper); }
 
-.card { position: relative; isolation: isolate; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; transition: border-color .3s, box-shadow .3s, transform .3s var(--ease); }
-.card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 62%); opacity: 0; transition: opacity .4s; pointer-events: none; }
-.alt .card { box-shadow: 0 1px 2px rgba(15, 21, 28, .04); }
+/* ---------- Top ---------- */
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1.5px solid transparent; transition: border-color .3s; }
+.top.scrolled { border-bottom-color: var(--ink); }
+.bar { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; height: 3.75rem; display: flex; align-items: center; gap: 2rem; }
+.id { font: 700 1.15rem/1 var(--cond); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.top nav { flex: 1; overflow-x: auto; scrollbar-width: none; }
+.top nav::-webkit-scrollbar { display: none; }
+.top nav ul { position: relative; display: flex; width: max-content; margin: 0 0 0 auto; gap: 1.6rem; list-style: none; padding: 0; }
+.top nav a { display: block; padding: 1.3rem 0 1.15rem; font: 600 1rem/1 var(--cond); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.top nav a:hover, .top nav a.on { color: var(--ink); }
+.ind { position: absolute; left: 0; bottom: .65rem; height: 3px; width: 0; background: var(--red); opacity: 0; pointer-events: none; transition: transform .5s var(--ease), width .5s var(--ease), opacity .3s; }
+
+.btn { display: inline-flex; align-items: center; gap: .55rem; padding: .78rem 1.3rem .72rem; border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); font: 600 1.05rem/1 var(--cond); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, border-color .25s, transform .2s var(--ease); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translateY(1px); }
+.btn.fill { background: var(--ink); color: var(--paper); }
+.btn.fill:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* ---------- Prints: photos laid on the sheet ---------- */
+.print { display: block; margin: 0; background: var(--white); padding: 9px; box-shadow: 0 1px 1px rgba(22, 32, 42, .2), 0 16px 30px -16px rgba(22, 32, 42, .5); transform: rotate(var(--r, 0deg)); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.print img { display: block; width: 100%; height: auto; }
+a.print { cursor: zoom-in; }
 @media (hover: hover) {
-  .card:not(.soon):hover { border-color: var(--hover-line); box-shadow: var(--shadow); }
-  .card:not(.soon):hover::before { opacity: 1; }
-  .card.doc:hover { transform: translateY(-4px); }
+  a.print:hover, .doc:hover .print { transform: rotate(0deg) translateY(-5px); box-shadow: 0 1px 1px rgba(22, 32, 42, .2), 0 26px 40px -18px rgba(22, 32, 42, .55); }
 }
-.grid { display: grid; gap: 1.25rem; }
-.grid.two { grid-template-columns: repeat(2, 1fr); }
-.grid.three { grid-template-columns: repeat(3, 1fr); }
-.stack { display: grid; gap: 1.25rem; max-width: 52rem; margin: 0 auto; }
+.note { font: 600 1.45rem/1.15 var(--hand); color: var(--red-ink); display: inline-flex; align-items: flex-start; gap: .4rem; transform: rotate(-3deg); margin: .9rem 0 0 1.2rem; }
+.note svg { flex: none; width: 34px; height: 30px; margin-top: -.9rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Hero ---------- */
+.hero { min-height: calc(100vh - 3.75rem); min-height: calc(100svh - 3.75rem); display: grid; place-items: center; text-align: center; padding: 2.5rem 1.5rem 4.5rem; }
+.portrait { --r: -2.5deg; width: 11rem; margin: 0 auto 2.4rem; }
+.portrait img { aspect-ratio: 4 / 5; object-fit: cover; }
+.hero h1 { position: relative; display: inline-block; margin: 0; font: 700 clamp(2.6rem, 12vw, 9rem)/.92 var(--cond); letter-spacing: -.005em; text-transform: uppercase; color: var(--ink); }
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .06em .02em 0; margin: -.06em -.02em 0; }
+.hero h1 .w > span { display: inline-block; animation: up .9s var(--ease) backwards; }
+.hero h1 .w:nth-child(1) > span { animation-delay: .15s; }
+.hero h1 .w:nth-child(2) > span { animation-delay: .24s; }
+.hero h1 .w:nth-child(3) > span { animation-delay: .33s; }
+.pencil { position: absolute; left: 1%; right: 1%; width: 98%; bottom: -.17em; height: .16em; min-height: 9px; overflow: visible; }
+.pencil path { fill: none; stroke: var(--red); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw .9s cubic-bezier(.6, .1, .3, 1) .95s backwards; }
+.lead { font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.45; max-width: 34rem; margin: 2.2rem auto 2.1rem; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.rise { animation: rise .9s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) rotate(var(--r, 0deg)); } }
+@keyframes up { from { transform: translateY(105%); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+/* ---------- The sheet: one busbar, one bay per section ---------- */
+.sheet { position: relative; max-width: 66rem; margin: 0 auto; padding: 0 1.5rem 5.5rem; }
+.bus { position: absolute; left: 1.5rem; top: 0; bottom: 3rem; width: 3px; background: var(--ink); }
+.bus i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--red); }
+.bus::before { content: ""; position: absolute; left: 50%; top: -7px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--red); }
+.earth { position: absolute; left: -10.5px; bottom: -19px; width: 24px; height: 19px; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
+.bay { padding: 5rem 0 1rem calc(var(--sym) + var(--gap)); }
+.bay-head { display: flex; align-items: center; gap: var(--gap); margin: 0 0 2.8rem calc(-1 * (var(--sym) + var(--gap))); }
+.sw { flex: none; width: var(--sym); height: calc(var(--sym) * .375); overflow: visible; }
+.sw path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; transition: stroke .4s; }
+.sw circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; transition: stroke .4s; }
+.sw .blade { transform-origin: 20px 12px; transform: rotate(-36deg); transition: transform .6s cubic-bezier(.5, 1.6, .5, 1) .1s, stroke .3s .55s; }
+.bay.on .sw .in, .bay.on .sw circle:first-of-type { stroke: var(--red); }
+.bay.on .sw .blade { transform: none; stroke: var(--red); }
+.bay.on .sw .out { stroke: var(--red); transition-delay: .65s; }
+.bay.on .sw circle:last-of-type { stroke: var(--red); transition-delay: .6s; }
+h2 { margin: 0; font: 700 clamp(2.1rem, 5.5vw, 3.2rem)/1 var(--cond); letter-spacing: .01em; text-transform: uppercase; color: var(--ink); }
+.js .bay h2 { opacity: 0; transform: translateX(-14px); transition: opacity .6s var(--ease) .55s, transform .6s var(--ease) .55s; }
+.js .bay.on h2 { opacity: 1; transform: none; }
+h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap: balance; }
+.meta { font: 500 1.05rem/1.4 var(--cond); letter-spacing: .03em; color: var(--muted); margin: .35rem 0 0; }
+.sub { display: flex; align-items: center; gap: .9rem; margin: 4rem 0 1.6rem; font: 600 1rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.sub::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.bay-head + .sub { margin-top: 0; }
 
 /* About */
-.about { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3.5rem; max-width: 56rem; margin: 0 auto; align-items: start; }
-.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; }
-.facts li { position: relative; padding-left: 1.1rem; }
-.facts li::before { content: ""; position: absolute; left: 0; top: .15rem; bottom: .15rem; width: 2px; border-radius: 2px; background: var(--accent); transform-origin: 50% 0; }
-.js .reveal .facts li::before { transform: scaleY(0); transition: transform .9s var(--ease); }
-.js .reveal.seen .facts li::before { transform: none; }
-.js .reveal.seen .facts li:nth-child(2)::before { transition-delay: .12s; }
-.js .reveal.seen .facts li:nth-child(3)::before { transition-delay: .24s; }
-.js .reveal.seen .facts li:nth-child(4)::before { transition-delay: .36s; }
-.facts b { display: block; font: 700 1.6rem/1.15 "Space Grotesk", sans-serif; letter-spacing: -.02em; color: var(--ink); }
-.facts span { font-size: .92rem; line-height: 1.5; display: block; margin-top: .2rem; color: var(--muted); }
+.about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.2rem; align-items: start; }
+.plate { background-color: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 8px; padding: 1.7rem 1.6rem 1.6rem;
+  background-image: radial-gradient(circle 3.5px at 13px 13px, var(--ink) 96%, transparent), radial-gradient(circle 3.5px at calc(100% - 13px) 13px, var(--ink) 96%, transparent), radial-gradient(circle 3.5px at 13px calc(100% - 13px), var(--ink) 96%, transparent), radial-gradient(circle 3.5px at calc(100% - 13px) calc(100% - 13px), var(--ink) 96%, transparent); }
+.plate-name { margin: 0 .6rem 1.1rem; padding-bottom: .8rem; border-bottom: 1.5px solid var(--ink); font: 700 1.6rem/1 var(--cond); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); text-align: center; }
+.rating { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem .7rem; margin: 0 .6rem; }
+.rating div.wide { grid-column: 1 / -1; }
+.rating dt { font: 600 .78rem/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+.rating dd { margin: 0; padding: .38rem .6rem .34rem; background: var(--paper); border: 1px solid var(--rule); font: 600 1.18rem/1.2 var(--cond); letter-spacing: .01em; color: var(--ink); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: center; }
+.award { margin-top: 4.5rem; }
+.award .print { --r: -1.4deg; }
+.split p { margin-top: 1rem; }
 
-/* STAR projects */
-.project header { margin-bottom: 1.5rem; }
-.tag { display: inline-block; font: 500 .72rem/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: .4rem .6rem; border-radius: 6px; margin-bottom: .85rem; }
-.star { display: grid; grid-template-columns: 6.5rem 1fr; gap: .95rem 1.5rem; margin: 0; }
-.star dt { font: 500 .78rem/1.9 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* Projects */
+.entry { padding: 2.6rem 0; border-top: 1px solid var(--rule); }
+.bay-head + .entry, .sub + .entry { border-top: 0; padding-top: 0; }
+.star { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: .85rem 1.4rem; margin: 1.5rem 0 0; max-width: 48rem; }
+.star dt { font: 600 .98rem/1.9 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .star dd { margin: 0; }
 .star ul { margin: 0; padding-left: 1.1rem; }
 .star li + li { margin-top: .3rem; }
-.star li::marker { color: var(--accent); }
-.star dt.res { color: var(--accent); padding-top: .65rem; }
-.star dd.res { background: var(--accent-soft); border-radius: 10px; padding: .7rem 1rem; color: var(--ink); font-weight: 500; }
-
-/* Photos */
-.pic { display: block; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); cursor: zoom-in; }
-.pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s var(--ease); }
-.js .reveal .pic img { transform: scale(1.08); transition: transform 1.4s var(--ease); }
-.js .reveal.seen .pic img { transform: none; }
-.js .reveal.done .pic img { transition: transform .7s var(--ease); }
-.js .reveal.seen .pic:hover img, .pic:hover img { transform: scale(1.035); }
-.pic.tall { margin-top: 1.4rem; height: 24rem; }
-.pic.tall img { object-position: 50% 62%; }
-.feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
-.feature .pic { aspect-ratio: 4 / 3; }
-.award { max-width: 56rem; margin: 3.5rem auto 0; }
-.award .pic { aspect-ratio: 16 / 9; }
-.pill { display: inline-flex; align-items: center; gap: .5rem; font: 500 .7rem/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: .4rem .65rem; background: var(--card); }
-.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 2.2s ease-in-out infinite; }
-@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-.feature .pill { margin-top: .4rem; }
-#passions .grid { align-items: start; }
-
-/* Pitch video */
-.pitch { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: center; }
-.player { position: relative; background: #0B0F14; border-radius: 12px; overflow: hidden; display: grid; place-items: center; aspect-ratio: 16 / 9; }
-.player video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0F14; }
-.play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; color: #fff; background: linear-gradient(transparent 50%, rgba(6, 9, 12, .6)); transition: opacity .35s, visibility .35s; }
-.play span { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .7rem; padding: .45rem 1rem .45rem .45rem; border-radius: 99px; background: rgba(11, 15, 20, .55); border: 1px solid rgba(255, 255, 255, .3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 500 .76rem/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; transition: transform .35s var(--ease), background .3s; }
-.play i { position: relative; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: #fff; color: #0B0F14; display: grid; place-items: center; }
-.play i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .8); animation: ring 2.4s ease-out infinite; }
-@keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
-.play:hover span { transform: scale(1.04); background: rgba(11, 15, 20, .75); }
-.play[hidden] { display: none; }
-.player.playing .play { opacity: 0; visibility: hidden; }
-
-/* Coming soon */
-.soon { border: 1.5px dashed var(--dash); background: transparent; }
-.alt .soon { box-shadow: none; }
-.soon h3 { color: var(--muted); }
-.soon .pill { margin-bottom: .9rem; }
-.soon p { color: var(--muted); font-size: .95rem; }
+.star dt.res { color: var(--red-ink); }
+.star dd.res { color: var(--ink); font-weight: 600; }
+.entry.split .print { --r: 1.3deg; }
+.crop img { aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* Career */
-.ad { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
-.ad .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
-.shot { display: block; height: 22rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; position: relative; cursor: zoom-in; transition: border-color .3s; }
-.shot img { width: 100%; height: auto; display: block; transition: transform 1.2s var(--ease); }
-.shot::after { content: ""; position: absolute; inset: auto 0 0 0; height: 5rem; background: linear-gradient(transparent, var(--card)); transition: opacity .4s; }
-@media (hover: hover) {
-  .shot:hover { border-color: var(--accent); }
-  .shot:hover img { transform: translateY(calc(-100% + 22rem)); transition: transform 9s linear; }
-  .shot:hover::after { opacity: 0; }
-}
-.doc { display: flex; flex-direction: column; }
-.doc p { color: var(--text); flex: 1; }
-.doc .btn { align-self: flex-start; margin-top: 1rem; }
-.icon { width: 2.7rem; height: 2.7rem; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 1.1rem; transition: transform .4s var(--ease); }
-.card:hover .icon { transform: scale(1.08) rotate(-4deg); }
-.timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 4px; top: .6rem; bottom: .6rem; width: 1px; background: var(--line); }
-.timeline li { position: relative; padding-bottom: 1.25rem; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before { content: ""; position: absolute; left: -1.5rem; top: .5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--card); border: 2px solid var(--muted); box-sizing: border-box; }
-.timeline li:first-child::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.timeline time { display: block; font: 400 .8rem/1.7 "JetBrains Mono", Consolas, monospace; color: var(--accent); }
-.timeline strong { display: block; line-height: 1.4; }
-.timeline span { color: var(--muted); font-size: .95rem; }
-.skills { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
-.skills li { font-size: .9rem; line-height: 1.3; padding: .45rem .8rem; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); transition: border-color .25s, color .25s, background .25s; }
-.skills li:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.film { max-width: 46rem; }
+.player { position: relative; background: #0B0F14; aspect-ratio: 16 / 9; overflow: hidden; }
+.player video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0F14; }
+.play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: linear-gradient(transparent 55%, rgba(11, 15, 20, .55)); color: #fff; transition: opacity .35s, visibility .35s; }
+.play span { position: absolute; left: 1.1rem; bottom: 1.1rem; display: inline-flex; align-items: center; gap: .8rem; font: 600 1.1rem/1 var(--cond); letter-spacing: .12em; }
+.play i { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); transition: transform .3s var(--ease); }
+.play:hover i { transform: scale(1.08); }
+.play[hidden] { display: none; }
+.player.playing .play { opacity: 0; visibility: hidden; }
+.ad { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.ad p { margin-top: 1.1rem; }
+.shot { --r: 1.2deg; }
+.shot .win { display: block; height: 21rem; overflow: hidden; }
+.shot img { transition: transform 1.2s var(--ease); }
+@media (hover: hover) { .shot:hover img { transform: translateY(calc(-100% + 21rem)); transition: transform 9s linear; } }
+.docs { display: flex; flex-wrap: wrap; gap: 2.6rem; align-items: flex-start; }
+.doc { width: 13.5rem; text-decoration: none; }
+.doc:nth-child(1) .print { --r: -1.6deg; }
+.doc:nth-child(2) .print { --r: 1.4deg; }
+.doc b { display: block; margin-top: 1.1rem; font: 600 1.15rem/1.2 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.doc b span { color: var(--muted); font-weight: 500; }
+.docs-side { flex: 1; min-width: 14rem; align-self: center; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3rem; }
+.cols .sub { margin-top: 4rem; }
+.tbl { width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.tbl tr + tr { border-top: 1px solid var(--rule); }
+.tbl th, .tbl td { padding: .75rem 0; vertical-align: top; text-align: left; }
+.tbl th { width: 7.6rem; padding-right: 1rem; font: 600 1.08rem/1.5 var(--cond); letter-spacing: .03em; color: var(--ink); white-space: nowrap; }
+.tbl td b { display: block; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.tbl td span { display: block; color: var(--muted); font-size: 1rem; }
+.talk { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.talk p { margin-top: 1.1rem; }
+.talk .print { --r: -1.2deg; }
 
-/* Footer */
-footer {
-  --bg: #070B0F; --card: #131B23; --ink: #F1F4F6; --text: #B7C1CA; --muted: #8A97A3; --line: #2A3642;
-  --accent: #4CC2DC; --accent-strong: #7AD3E7; --on-accent: #06222B; --dash: #364452;
-  position: relative; overflow: hidden; background: var(--bg); color: var(--text);
-  padding: 6.5rem 0 2.5rem; text-align: center;
-}
-footer .waves { bottom: auto; top: 12%; height: 76%; opacity: .13; }
-footer .wrap { position: relative; }
-footer h2 { font: 700 clamp(2.6rem, 8vw, 4.4rem)/1.05 "Space Grotesk", sans-serif; letter-spacing: -.035em; color: var(--ink); margin: 0 0 .9rem; }
-footer p { color: var(--muted); }
-footer .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .85rem; }
-footer .foot p { margin: 0; }
-footer .foot a { font: 400 .82rem/1 "JetBrains Mono", Consolas, monospace; color: var(--muted); text-decoration: none; transition: color .2s; }
-footer .foot a:hover { color: var(--ink); }
+/* Sections still being written */
+.stamp { display: inline-block; padding: .5rem 1.1rem .42rem; border: 3px double var(--red); border-radius: 5px; color: var(--red); font: 700 1.5rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; transform: rotate(-5deg); opacity: .9; }
+.js .reveal .stamp { opacity: 0; transform: rotate(-12deg) scale(1.7); transition: opacity .25s ease-in .2s, transform .35s cubic-bezier(.5, 0, .2, 1.4) .2s; }
+.js .reveal.seen .stamp { opacity: .9; transform: rotate(-5deg); }
+
+/* Passions */
+.hobbies { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+.hobbies h3 + p { margin-top: .7rem; }
+.hobbies .print { --r: 1.6deg; margin-top: .4rem; }
+.hobbies .print img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
+.hobbies .entry { border: 0; padding: 0 0 1.6rem; }
+
+/* Title block */
+.cartouche { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.tb { display: grid; grid-template-columns: 1.3fr 1.5fr 1fr .6fr; border: 1.5px solid var(--ink); }
+.tb > div { padding: .8rem 1rem .85rem; border-left: 1px solid var(--ink); min-width: 0; }
+.tb > div:first-child { border-left: 0; }
+.tb small { display: block; margin-bottom: .35rem; font: 600 .76rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.tb b, .tb a { font: 600 1.2rem/1.25 var(--cond); letter-spacing: .02em; color: var(--ink); }
+.tb .row2 { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: .4rem 2rem; align-items: baseline; }
+.tb .row2 small { margin: 0 .2rem 0 0; display: inline; }
+.tb .up { margin-left: auto; }
 
 /* Image viewer */
 .lb { border: 0; padding: 0; margin: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; overflow: auto; cursor: zoom-out; }
 .lb[open] { display: grid; place-items: center; }
-.lb::backdrop { background: rgba(6, 9, 12, .88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.lb figure { margin: 0; padding: 3.6rem 1rem 1.6rem; display: grid; justify-items: center; gap: .9rem; }
-.lb img { display: block; width: auto; height: auto; max-width: min(94vw, 1200px); max-height: calc(100vh - 9rem); max-height: calc(100dvh - 9rem); border-radius: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+.lb::backdrop { background: rgba(22, 32, 42, .9); }
+.lb figure { margin: 0; padding: 3.6rem 1rem 2rem; }
+.lb img { display: block; width: auto; height: auto; max-width: min(94vw, 1200px); max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem); background: var(--white); padding: 9px; box-shadow: 0 30px 70px rgba(0, 0, 0, .5); }
 .lb.long img { max-height: none; width: min(94vw, 820px); }
-.lb figcaption { color: #C9D2D9; font: 400 .8rem/1.5 "JetBrains Mono", Consolas, monospace; max-width: 44rem; text-align: center; }
-.lb-x { position: fixed; top: 1rem; right: 1rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(20, 26, 33, .6); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: transform .25s var(--ease), background .2s; }
-.lb-x:hover { transform: rotate(90deg); background: rgba(20, 26, 33, .9); }
+.lb-x { position: fixed; top: 1rem; right: 1rem; width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 1.5px solid var(--paper); background: var(--ink); color: var(--paper); font: 500 1.6rem/1 var(--cond); cursor: pointer; display: grid; place-items: center; transition: transform .25s var(--ease), background .2s; }
+.lb-x:hover { transform: rotate(90deg); background: var(--red); border-color: var(--red); }
 ::view-transition-group(zoom) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
 
-/* Reveal on scroll */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease) var(--delay, 0ms), transform .9s var(--ease) var(--delay, 0ms), border-color .3s, box-shadow .3s; }
+/* Reveal */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease) var(--delay, 0ms), transform .8s var(--ease) var(--delay, 0ms); }
 .js .reveal.seen { opacity: 1; transform: none; }
-.js .reveal.done { transition: border-color .3s, box-shadow .3s, transform .3s var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .waves svg, .down, .pill::before, .play i::after { animation: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .js .reveal, .js .bay h2 { opacity: 1; transform: none; }
   .shot:hover img { transform: none; }
 }
 
 /* ---------- Small screens ---------- */
-@media (max-width: 52rem) {
-  .top .btn { display: none; }
-  .top nav ul { margin: 0; }
+@media (max-width: 54rem) {
+  :root { --sym: 40px; --gap: .9rem; }
+  .bay { padding: 4rem 0 .5rem 1.4rem; }
+  .bay-head { margin-left: -1.4rem; margin-bottom: 2.2rem; }
+  .about, .split, .ad, .talk, .cols, .hobbies { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .cols { gap: 0; }
+  .top nav ul { margin-left: 0; gap: 1.3rem; }
   .top nav { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 1.5rem), transparent); }
-  .about, .ad, .feature, .pitch, .grid.two, .grid.three { grid-template-columns: 1fr; }
-  .feature { gap: 1.4rem; }
-  .about { gap: 2.2rem; }
-  .block { padding: 5rem 0; }
+  .award { margin-top: 3.5rem; }
+  .tb { grid-template-columns: 1fr 1fr; }
+  .tb > div:nth-child(3) { border-left: 0; border-top: 1px solid var(--ink); }
+  .tb > div:nth-child(4) { border-top: 1px solid var(--ink); }
+  .print { max-width: 30rem; }
 }
 @media (max-width: 34rem) {
-  .wrap { padding: 0 1.1rem; }
-  .logo { display: none; }
-  .card { padding: 1.4rem; }
-  .block { padding: 4rem 0; }
-  .head { margin-bottom: 2.4rem; }
-  .star { grid-template-columns: 1fr; gap: .2rem; }
-  .star dd { margin-bottom: .8rem; }
-  .star dt.res { padding-top: 0; }
-  .hero { padding: 2.5rem 1.1rem 4.5rem; }
-  .portrait { width: 8.5rem; height: 10.6rem; }
-  footer { padding-top: 4.5rem; }
-  footer .foot { justify-content: center; text-align: center; margin-top: 3.5rem; }
+  .bar { padding: 0 1rem; gap: 1rem; }
+  .id { display: none; }
+  .sheet { padding: 0 1rem 4.5rem; }
+  .bus { left: 1rem; }
+  .cartouche { padding: 0 1rem 2rem; }
+  .hero { padding: 2rem 1rem 3.5rem; }
+  .portrait { width: 9.5rem; }
+  .star { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .star dd { margin-bottom: .9rem; }
+  .tbl th { width: 6.2rem; font-size: 1rem; }
+  .rating { grid-template-columns: 1fr; }
+  .docs { gap: 1.6rem; }
+  .doc { width: calc(50% - .8rem); }
+  .tb { grid-template-columns: 1fr; }
+  .tb > div { border-left: 0; border-top: 1px solid var(--ink); }
+  .tb > div:first-child { border-top: 0; }
+  .tb .up { margin-left: 0; }
 }
 </style>
 </head>
@@ -364,8 +267,8 @@ footer .foot a:hover { color: var(--ink); }
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <div class="wrap">
-    <a class="logo" href="#welcome" aria-label="Léo Coquelle Ilhe, back to top">L<span>C</span>I</a>
+  <div class="bar">
+    <a class="id" href="#welcome">Léo Coquelle Ilhe</a>
     <nav aria-label="Portfolio sections">
       <ul>
         <li class="ind" role="presentation" aria-hidden="true"></li>
@@ -377,318 +280,247 @@ footer .foot a:hover { color: var(--ink); }
         <li><a href="#civic">Civic Engagement</a></li>
       </ul>
     </nav>
-    <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme" title="Light / dark">
-      <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-    <a class="btn small" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">CV <span class="arr d" aria-hidden="true">↓</span></a>
   </div>
-  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
   <!-- ========== WELCOME ========== -->
-  <section id="welcome">
-    <div class="hero-band">
-      <div class="waves" aria-hidden="true"><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path/><path/><path/></svg></div>
-      <div class="hero wrap">
+  <section id="welcome" class="hero">
+    <div>
+      <figure class="print portrait rise" style="--d:0"><img src="photo.jpg" alt="Portrait of Léo Coquelle Ilhe" width="480" height="600"></figure>
+      <h1><span class="w"><span>Léo</span></span> <span class="w"><span>Coquelle</span></span> <span class="w"><span>Ilhe</span></span><svg class="pencil" viewBox="0 0 500 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12C70 3 150 18 240 9S420 5 497 11"/></svg></h1>
+      <p class="lead rise" style="--d:7">Electrical engineering apprentice at ENSEEIHT, with four years in a high-voltage substation team at RTE.</p>
+      <div class="actions rise" style="--d:9">
+        <a class="btn fill" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">Download my CV</a>
+        <a class="btn" href="#pitch">Watch my pitch</a>
+        <a class="btn" href="https://www.linkedin.com/in/leo-coquelle-ilhe/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <span class="bus" aria-hidden="true"><i></i><svg class="earth" viewBox="0 0 24 19"><path d="M1.5 2h21M5.5 9.5h13M9.5 17h5"/></svg></span>
+
+    <!-- About -->
+    <section class="bay">
+      <header class="bay-head"><svg class="sw" viewBox="0 0 64 24" aria-hidden="true"><path class="in" d="M0 12H20"/><path class="blade" d="M20 12H44"/><path class="out" d="M44 12H64"/><circle cx="20" cy="12" r="3"/><circle cx="44" cy="12" r="3"/></svg><h2>About me</h2></header>
+      <div class="about reveal">
         <div>
-          <div class="portrait rise" style="--d:0"><img src="photo.jpg" alt="Portrait of Léo Coquelle Ilhe" width="480" height="600"></div>
-          <p class="eyebrow rise" style="--d:1">High voltage · Substations · Engineering</p>
-          <h1><span class="word"><span>Léo</span></span> <span class="word"><span>Coquelle</span></span> <span class="word"><span>Ilhe</span></span></h1>
-          <p class="lead rise" style="--d:6">Electrical engineering apprentice at ENSEEIHT, with four years in a high-voltage substation team at RTE.</p>
-          <div class="actions rise" style="--d:8">
-            <a class="btn primary" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">Download CV <span class="arr d" aria-hidden="true">↓</span></a>
-            <a class="btn" href="#pitch">Watch my pitch <svg class="arr r" width="10" height="11" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true"><path d="M1 .8v9.4a.5.5 0 0 0 .76.43l7.6-4.7a.5.5 0 0 0 0-.86L1.76.37A.5.5 0 0 0 1 .8z"/></svg></a>
-            <a class="btn" href="https://www.linkedin.com/in/leo-coquelle-ilhe/" target="_blank" rel="noopener">LinkedIn <span class="arr ne" aria-hidden="true">↗</span></a>
-            <a class="btn ghost" href="#projects">View projects <span class="arr d" aria-hidden="true">↓</span></a>
-          </div>
+          <p>I'm Léo, 25, a first-year engineering apprentice in the 3EA programme (electrical engineering and automation) at ENSEEIHT in Toulouse.</p>
+          <p>Since 2022 I've been working at RTE, the French electricity transmission system operator, in a specialised substation maintenance team in Béziers: high-voltage circuit breakers, disconnectors, power transformers and measurement units, with strict safety rules and a lot of autonomy in the field.</p>
+          <p>My path wasn't a straight line: a marketing baccalaureate, a year of psychology, then a CAP as an electrician. That last one made the choice for me. RTE offered me a job after my BTS; I chose to go on to an engineering degree instead, with my management's support, and to stay with RTE as an apprentice.</p>
         </div>
-        <svg class="down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-
-    <div class="block alt">
-      <div class="wrap">
-        <div class="head reveal"><p class="kicker" aria-hidden="true">01 <i>/ 06</i></p><h2>About me</h2></div>
-        <div class="about reveal">
-          <div>
-            <p>I'm Léo, 25, a first-year engineering apprentice in the 3EA programme (electrical engineering and automation) at ENSEEIHT in Toulouse.</p>
-            <p>Since 2022 I've been working at RTE, the French electricity transmission system operator, in a specialised substation maintenance team in Béziers: high-voltage circuit breakers, disconnectors, power transformers and measurement units, with strict safety rules and a lot of autonomy in the field.</p>
-            <p>My path wasn't a straight line: a marketing baccalaureate, a year of psychology, then a CAP as an electrician. That last one made the choice for me. RTE offered me a job after my BTS; I chose to go on to an engineering degree instead, with my management's support, and to stay with RTE as an apprentice.</p>
-            <p>Contact: <a href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a></p>
-          </div>
-          <ul class="facts">
-            <li><b>4 years</b><span>in an HV substation maintenance team at RTE</span></li>
-            <li><b>3EA</b><span>electrical engineering &amp; automation, ENSEEIHT, 2026 – 2029</span></li>
-            <li><b>From CAP to engineer</b><span>CAP, then Bac Pro and BTS both with highest honours, then ENSEEIHT</span></li>
-            <li><b>2nd prize</b><span>Apprenticeship Award of the Société des membres de la Légion d'honneur, 2026</span></li>
-          </ul>
-        </div>
-
-        <article class="card feature award reveal">
-          <a class="pic" href="images/apprenticeship-award.jpg" target="_blank" rel="noopener"><img src="images/apprenticeship-award.jpg" alt="Léo receiving the Apprenticeship Award medal and diploma from members of the Société des membres de la Légion d'honneur" width="1400" height="788" loading="lazy"></a>
-          <div>
-            <span class="tag">Award</span>
-            <h3>Apprenticeship Award, 2nd prize</h3>
-            <p class="meta">Société des membres de la Légion d'honneur (SMLH) · 2026</p>
-            <p style="margin-top:1rem">The SMLH, the association of members of France's Legion of Honour, rewards outstanding apprentices each year. I was awarded the second prize: a medal and a diploma.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== PROJECTS ========== -->
-  <section id="projects" class="block">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker" aria-hidden="true">02 <i>/ 06</i></p>
-        <h2>Projects</h2>
-        <p>Company and ENSEEIHT projects, each told the same way: situation, task, action, result.</p>
-      </div>
-      <div class="stack">
-        <article class="card project reveal">
-          <header>
-            <span class="tag">Company · RTE</span>
-            <h3>High-voltage substation maintenance</h3>
-            <p class="meta">Apprenticeship · RTE, Béziers · 2022 – 2026</p>
-          </header>
-          <dl class="star">
-            <dt>Situation</dt><dd>RTE runs France's high-voltage transmission grid. Its specialised substation teams keep the equipment of their area available and safe.</dd>
-            <dt>Task</dt><dd>As an apprentice technician in one of those teams, first during my vocational baccalaureate, then during my BTS, I maintained the high-voltage equipment of the substations around Béziers.</dd>
-            <dt>Action</dt><dd><ul>
-              <li>Preventive and corrective maintenance of circuit breakers, disconnectors, power transformers and measurement units.</li>
-              <li>Infrared thermography: setting up the camera, finding hot spots, writing the intervention reports.</li>
-              <li>Applying high-voltage safety rules and work procedures, travelling regularly between substations.</li>
-              <li>Tools: infrared camera, electrical diagrams and drawings, HV work procedures.</li>
-            </ul></dd>
-            <dt class="res">Result</dt><dd class="res">Four years in the team, and a job offer from RTE once I had my BTS.</dd>
+        <div class="plate">
+          <p class="plate-name">Léo Coquelle Ilhe</p>
+          <dl class="rating">
+            <div class="wide"><dt>Type</dt><dd>Engineering apprentice</dd></div>
+            <div><dt>In service</dt><dd>RTE, since 2022</dd></div>
+            <div><dt>Frequency</dt><dd>50 Hz</dd></div>
+            <div class="wide"><dt>School</dt><dd>ENSEEIHT · 3EA · 2026 – 2029</dd></div>
+            <div class="wide"><dt>Training</dt><dd>CAP, Bac Pro, BTS: highest honours twice</dd></div>
+            <div class="wide"><dt>Award</dt><dd>SMLH Apprenticeship Award, 2nd prize</dd></div>
           </dl>
-        </article>
-
-        <article class="card project reveal">
-          <header>
-            <span class="tag">School · BTS</span>
-            <h3>Equipment replacement: site lead</h3>
-            <p class="meta">End-of-course project · BTS Systems Maintenance (with highest honours) · 2026</p>
-          </header>
-          <dl class="star">
-            <dt>Situation</dt><dd>The final project of my BTS Systems Maintenance.</dd>
-            <dt>Task</dt><dd>Lead the full replacement of motor-driven fans, motor pumps, cabling and protection devices, from the study to the delivery.</dd>
-            <dt>Action</dt><dd><ul>
-              <li>Planned the operations and identified the critical path.</li>
-              <li>Drew up the quotes and selected the suppliers.</li>
-              <li>Coordinated the contractors, assigned the tasks, supervised the site.</li>
-              <li>Handled technical surprises and made the trade-offs on my own.</li>
-            </ul></dd>
-            <dt class="res">Result</dt><dd class="res">Delivered within the operational constraints, with congratulations from the Works Manager for the rigour of the execution.</dd>
-          </dl>
-        </article>
-
-        <article class="card project feature reveal">
-          <a class="pic" href="images/training-transformer.jpg" target="_blank" rel="noopener"><img src="images/training-transformer.jpg" alt="Training transformer in the workshop, with a window showing its copper windings" width="1400" height="1050" loading="lazy"></a>
-          <div>
-            <span class="tag">Company · RTE</span>
-            <h3>Training transformer</h3>
-            <p class="meta">Current apprenticeship mission · RTE · 2026 –</p>
-            <p style="margin-top:1rem">My current mission at RTE: a training transformer, fitted with a window so the windings can be seen from outside.</p>
-            <span class="pill">Full STAR write-up coming soon</span>
-          </div>
-        </article>
-        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>ENSEEIHT projects</h3><p class="meta">School · ENSEEIHT</p><p>My engineering school projects, told in STAR.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== CAREER ========== -->
-  <section id="career" class="block alt">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker" aria-hidden="true">03 <i>/ 06</i></p>
-        <h2>Career</h2>
-        <p>One real job ad drives everything below: my CV, my cover letter, my LinkedIn headline and my pitch tell the same story.</p>
-      </div>
-
-      <div class="stack" style="max-width:none">
-        <article id="pitch" class="card pitch reveal">
-          <div>
-            <span class="tag">Elevator pitch</span>
-            <h3>Three minutes, in English</h3>
-            <p class="meta">Who I am today · a short look back · where I'm going</p>
-            <p style="margin-top:1.2rem">Press play to watch. The video does not start on its own.</p>
-          </div>
-          <div class="player">
-            <video controls preload="metadata" playsinline poster="career/elevator-pitch-poster.jpg">
-              <source src="career/elevator-pitch.mp4" type="video/mp4">
-              Your browser cannot play this video. <a href="career/elevator-pitch.mp4">Download it (MP4)</a>.
-            </video>
-            <button class="play" type="button" aria-label="Play the elevator pitch video" hidden>
-              <span><i><svg width="11" height="12" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true" style="margin-left:2px"><path d="M1 .8v9.4a.5.5 0 0 0 .76.43l7.6-4.7a.5.5 0 0 0 0-.86L1.76.37A.5.5 0 0 0 1 .8z"/></svg></i>Play · 3:29</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="ad">
-            <div>
-              <span class="tag">The job ad</span>
-              <h3>Field Engineer – High Voltage / Gas-Insulated Switchgear Equipment</h3>
-              <p class="meta">GE Vernova · Verviers, Belgium · posted 23 October 2026 · Job ID R5056897</p>
-              <p style="margin-top:1.2rem">Installation, testing, commissioning and troubleshooting of high-voltage equipment, on site, with engineering teams, contractors and customers.</p>
-              <p><strong>Why this ad.</strong> It asks for what four years at RTE taught me: experience in electrical substations and maintenance, transformers and switchgear, reading drawings, strong safety awareness and autonomy on site. It is international, in English, and French is an advantage.</p>
-              <div class="links">
-                <a class="btn small" href="https://careers.gevernova.com/field-engineer-high-voltage-gas-insulated-switchgear-equipment-m-f/job/R5056897" target="_blank" rel="noopener">Read the ad <span class="arr ne" aria-hidden="true">↗</span></a>
-                <a class="btn small ghost" href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener">Screenshot (30 Nov 2026)</a>
-              </div>
-            </div>
-            <a class="shot" href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener" aria-label="Open the screenshot of the GE Vernova job ad"><img src="career/job-ad-ge-vernova.jpg" alt="Screenshot of the GE Vernova job ad" width="1100" height="3060" loading="lazy"></a>
-          </div>
-        </article>
-
-        <div class="grid two">
-          <article class="card doc reveal">
-            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
-            <h3>My CV</h3>
-            <p class="meta">In English · tailored to the GE Vernova ad</p>
-            <p style="margin-top:1rem">One page: substation field work, diagnostics and reports, safety and autonomy, in the order the ad asks for them.</p>
-            <a class="btn primary small" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">Download the CV (PDF) <span class="arr d" aria-hidden="true">↓</span></a>
-          </article>
-          <article class="card doc reveal">
-            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-            <h3>My cover letter</h3>
-            <p class="meta">In English · answering the ad point by point</p>
-            <p style="margin-top:1rem">Substations and HV equipment, measurements and fault finding, safety and autonomy on site, coordination.</p>
-            <a class="btn small" href="career/Cover_letter_Leo_Coquelle_Ilhe_GE_Vernova.pdf" target="_blank" rel="noopener">Read the letter (PDF) <span class="arr ne" aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-
-        <div class="grid two">
-          <article class="card reveal">
-            <h4>Experience</h4>
-            <ul class="timeline">
-              <li><time>2026 →</time><div><strong>Engineering apprentice</strong><span>RTE, alongside ENSEEIHT</span></div></li>
-              <li><time>2022 – 2026</time><div><strong>Apprentice technician, specialised substation team</strong><span>RTE, Béziers</span></div></li>
-              <li><time>2020 – 2021</time><div><strong>Apprentice electrician</strong><span>Simon Frères, Béziers</span></div></li>
-            </ul>
-            <h4 style="margin-top:2.2rem">Skills</h4>
-            <ul class="skills">
-              <li>HV maintenance</li><li>Infrared thermography</li><li>Electrical drawings</li><li>HV safety procedures</li><li>Planning &amp; critical path</li><li>Supplier selection</li><li>Team coordination</li><li>French (native)</li><li>English (B2)</li>
-            </ul>
-          </article>
-          <article class="card reveal">
-            <h4>Education</h4>
-            <ul class="timeline">
-              <li><time>2026 – 2029</time><div><strong>Engineering degree (3EA), work-study</strong><span>ENSEEIHT, Toulouse INP</span></div></li>
-              <li><time>2024 – 2026</time><div><strong>BTS Systems Maintenance, with highest honours</strong><span>Purple Campus, Béziers</span></div></li>
-              <li><time>2022 – 2024</time><div><strong>Vocational baccalaureate MSPC, with highest honours</strong><span>Purple Campus, Béziers</span></div></li>
-              <li><time>2021</time><div><strong>CAP Electrician</strong><span>Purple Campus, Béziers</span></div></li>
-              <li><time>2020</time><div><strong>One year of psychology</strong><span>Paul-Valéry University, Béziers</span></div></li>
-              <li><time>2019</time><div><strong>Technological baccalaureate, marketing</strong><span>Lycée Henri IV, Béziers</span></div></li>
-            </ul>
-          </article>
-        </div>
-
-        <article class="card doc reveal">
-          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></div>
-          <h3>LinkedIn</h3>
-          <p class="meta">In French and in English · apprenticeship at RTE as current position</p>
-          <p style="margin-top:1rem">Same story as the CV: engineering apprentice at RTE, four years in high-voltage substation maintenance before that, and the ENSEEIHT banner.</p>
-          <a class="btn small" href="https://www.linkedin.com/in/leo-coquelle-ilhe/" target="_blank" rel="noopener">See my LinkedIn profile <span class="arr ne" aria-hidden="true">↗</span></a>
-        </article>
-
-        <div class="grid two">
-          <article class="card reveal">
-            <span class="tag">My Job Glasses · Interview 1</span>
-            <h3>An officer of the French Army</h3>
-            <p class="meta">Major (Commandant) Tarak · French Army · 28 November 2026 · by phone</p>
-            <dl class="star" style="margin-top:1.2rem">
-              <dt>Who</dt><dd>An army officer with a master's degree in mathematics, whose career included intelligence work.</dd>
-              <dt>Why</dt><dd>The defence sector has interested me from the start. I wanted to know whether an officer works with engineers, which kinds, and to learn from his own path.</dd>
-              <dt class="res">Learnt</dt><dd class="res">The army needs every kind of engineer: civil, mechanical, and electrical engineering too, which is my own field.</dd>
-            </dl>
-            <a class="pic" href="career/job-glasses-1.jpg" target="_blank" rel="noopener" style="margin-top:1.2rem"><img src="career/job-glasses-1.jpg" alt="My Job Glasses booking confirmation: phone meeting with Commandant Tarak, French Army, 28 November 2026 at 15:30 (his photo blurred)" width="1290" height="605" loading="lazy"></a>
-            <p class="meta" style="margin-top:.5rem">Proof: My Job Glasses booking (his photo blurred).</p>
-          </article>
-          <article class="card soon reveal"><span class="pill">Coming soon</span><h3>My Job Glasses interview 2</h3><p>Who I met, why, and what I learnt.</p></article>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ========== MOBILITY ========== -->
-  <section id="mobility" class="block">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker" aria-hidden="true">04 <i>/ 06</i></p>
-        <h2>Mobility</h2>
-        <p>ENSEEIHT asks for 17 weeks abroad, to be validated by semester 9. Three international projects, each with the destination, my reasons, and how it fits with RTE.</p>
+      <div class="split award reveal">
+        <div>
+          <a class="print" data-zoom href="images/apprenticeship-award.jpg"><img src="images/apprenticeship-award.jpg" alt="Léo receiving the Apprenticeship Award medal and diploma from members of the Société des membres de la Légion d'honneur" width="1400" height="788" loading="lazy"></a>
+          <span class="note"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M30 27C18 26 9 19 6 4M6 4l-4 7M6 4l7 4"/></svg>June 2026</span>
+        </div>
+        <div>
+          <h3>Apprenticeship Award, 2nd prize</h3>
+          <p class="meta">Société des membres de la Légion d'honneur (SMLH)</p>
+          <p>The SMLH, the association of members of France's Legion of Honour, rewards outstanding apprentices each year. I was awarded the second prize: a medal and a diploma.</p>
+        </div>
       </div>
-      <div class="grid three">
-        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>First choice</h3><p>Destination, reasons, feasibility with RTE.</p></article>
-        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Second choice</h3><p>Destination, reasons, feasibility with RTE.</p></article>
-        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Third choice</h3><p>Destination, reasons, feasibility with RTE.</p></article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========== PASSIONS ========== -->
-  <section id="passions" class="block alt">
-    <div class="wrap">
-      <div class="head reveal"><p class="kicker" aria-hidden="true">05 <i>/ 06</i></p><h2>Passions</h2></div>
-      <div class="grid two">
-        <article class="card reveal">
-          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 7M12 13l4 7M6 10l6-1 6 1"/></svg></div>
-          <h3>Martial arts</h3>
-          <p style="margin-top:.6rem">I train, and I'm also a teaching assistant: helping others learn the moves I'm still working on.</p>
-        </article>
-        <article class="card reveal">
-          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-          <h3>Piano and chess</h3>
-          <p style="margin-top:.6rem">Two things that reward patience and practice, away from the substations. Or not that far away: a game right next to one.</p>
-          <a class="pic tall" href="images/chess.jpg" target="_blank" rel="noopener"><img src="images/chess.jpg" alt="Léo playing chess with a colleague at an outdoor table next to a high-voltage substation" width="900" height="1200" loading="lazy"></a>
-        </article>
-      </div>
-    </div>
-  </section>
+    <!-- ========== PROJECTS ========== -->
+    <section class="bay" id="projects">
+      <header class="bay-head"><svg class="sw" viewBox="0 0 64 24" aria-hidden="true"><path class="in" d="M0 12H20"/><path class="blade" d="M20 12H44"/><path class="out" d="M44 12H64"/><circle cx="20" cy="12" r="3"/><circle cx="44" cy="12" r="3"/></svg><h2>Projects</h2></header>
 
-  <!-- ========== CIVIC ENGAGEMENT ========== -->
-  <section id="civic" class="block">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker" aria-hidden="true">06 <i>/ 06</i></p>
-        <h2>Civic Engagement</h2>
-        <p>40 hours of civic engagement, to be validated by semester 9.</p>
+      <article class="entry reveal">
+        <h3>High-voltage substation maintenance</h3>
+        <p class="meta">RTE, Béziers · apprenticeship · 2022 – 2026</p>
+        <dl class="star">
+          <dt>Situation</dt><dd>RTE runs France's high-voltage transmission grid. Its specialised substation teams keep the equipment of their area available and safe.</dd>
+          <dt>Task</dt><dd>As an apprentice technician in one of those teams, first during my vocational baccalaureate, then during my BTS, I maintained the high-voltage equipment of the substations around Béziers.</dd>
+          <dt>Action</dt><dd><ul>
+            <li>Preventive and corrective maintenance of circuit breakers, disconnectors, power transformers and measurement units.</li>
+            <li>Infrared thermography: setting up the camera, finding hot spots, writing the intervention reports.</li>
+            <li>Applying high-voltage safety rules and work procedures, travelling regularly between substations.</li>
+            <li>Tools: infrared camera, electrical diagrams and drawings, HV work procedures.</li>
+          </ul></dd>
+          <dt class="res">Result</dt><dd class="res">Four years in the team, and a job offer from RTE once I had my BTS.</dd>
+        </dl>
+      </article>
+
+      <article class="entry reveal">
+        <h3>Equipment replacement: site lead</h3>
+        <p class="meta">BTS Systems Maintenance · final project · 2026 · highest honours</p>
+        <dl class="star">
+          <dt>Situation</dt><dd>The final project of my BTS Systems Maintenance.</dd>
+          <dt>Task</dt><dd>Lead the full replacement of motor-driven fans, motor pumps, cabling and protection devices, from the study to the delivery.</dd>
+          <dt>Action</dt><dd><ul>
+            <li>Planned the operations and identified the critical path.</li>
+            <li>Drew up the quotes and selected the suppliers.</li>
+            <li>Coordinated the contractors, assigned the tasks, supervised the site.</li>
+            <li>Handled technical surprises and made the trade-offs on my own.</li>
+          </ul></dd>
+          <dt class="res">Result</dt><dd class="res">Delivered within the operational constraints, with congratulations from the Works Manager for the rigour of the execution.</dd>
+        </dl>
+      </article>
+
+      <article class="entry split reveal">
+        <a class="print crop" data-zoom href="images/training-transformer.jpg"><img src="images/training-transformer.jpg" alt="Training transformer in the workshop, with a window showing its copper windings" width="1400" height="1050" loading="lazy"></a>
+        <div>
+          <h3>Training transformer</h3>
+          <p class="meta">RTE · my current mission · since 2026</p>
+          <p>A training transformer, fitted with a window so the windings can be seen from outside.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== CAREER ========== -->
+    <section class="bay" id="career">
+      <header class="bay-head"><svg class="sw" viewBox="0 0 64 24" aria-hidden="true"><path class="in" d="M0 12H20"/><path class="blade" d="M20 12H44"/><path class="out" d="M44 12H64"/><circle cx="20" cy="12" r="3"/><circle cx="44" cy="12" r="3"/></svg><h2>Career</h2></header>
+
+      <h3 class="sub" id="pitch">Elevator pitch</h3>
+      <div class="print film reveal">
+        <div class="player">
+          <video controls preload="metadata" playsinline poster="career/elevator-pitch-poster.jpg">
+            <source src="career/elevator-pitch.mp4" type="video/mp4">
+            <a href="career/elevator-pitch.mp4">Download the video (MP4)</a>
+          </video>
+          <button class="play" type="button" aria-label="Play the elevator pitch" hidden>
+            <span><i><svg width="15" height="17" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true" style="margin-left:3px"><path d="M1 .8v9.4a.5.5 0 0 0 .76.43l7.6-4.7a.5.5 0 0 0 0-.86L1.76.37A.5.5 0 0 0 1 .8z"/></svg></i>3:29</span>
+          </button>
+        </div>
       </div>
-      <div class="grid two">
-        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Hours completed</h3><p>What I did, where, and how many hours.</p></article>
-        <article class="card soon reveal"><span class="pill">Coming soon</span><h3>Hours planned</h3><p>What comes next, until semester 9.</p></article>
+
+      <h3 class="sub">The job ad</h3>
+      <div class="ad reveal">
+        <div>
+          <h3>Field Engineer – High Voltage / Gas-Insulated Switchgear Equipment</h3>
+          <p class="meta">GE Vernova · Verviers, Belgium · posted 23 October 2026 · Job ID R5056897</p>
+          <p>Installation, testing, commissioning and troubleshooting of high-voltage equipment, on site, with engineering teams, contractors and customers.</p>
+          <p>I picked it because it asks for what four years at RTE taught me: experience in electrical substations and maintenance, transformers and switchgear, reading drawings, strong safety awareness and autonomy on site. It is international, in English, and French is an advantage.</p>
+          <p><a href="https://careers.gevernova.com/field-engineer-high-voltage-gas-insulated-switchgear-equipment-m-f/job/R5056897" target="_blank" rel="noopener">Read the ad at GE Vernova</a></p>
+        </div>
+        <div>
+          <a class="print shot" data-zoom href="career/job-ad-ge-vernova.jpg" aria-label="Screenshot of the GE Vernova job ad"><span class="win"><img src="career/job-ad-ge-vernova.jpg" alt="Screenshot of the GE Vernova job ad" width="1100" height="3060" loading="lazy"></span></a>
+          <span class="note"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M30 27C18 26 9 19 6 4M6 4l-4 7M6 4l7 4"/></svg>30 Nov 2026</span>
+        </div>
       </div>
-    </div>
-  </section>
+
+      <h3 class="sub">CV and cover letter</h3>
+      <div class="docs reveal">
+        <a class="doc" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener"><span class="print"><img src="career/cv-preview.jpg" alt="First page of my CV" width="720" height="1018" loading="lazy"></span><b>CV <span>· PDF</span></b></a>
+        <a class="doc" href="career/Cover_letter_Leo_Coquelle_Ilhe_GE_Vernova.pdf" target="_blank" rel="noopener"><span class="print"><img src="career/cover-letter-preview.jpg" alt="My cover letter" width="720" height="1018" loading="lazy"></span><b>Cover letter <span>· PDF</span></b></a>
+        <div class="docs-side">
+          <p>Both written in English, for the GE Vernova ad.</p>
+          <p><a href="https://www.linkedin.com/in/leo-coquelle-ilhe/" target="_blank" rel="noopener">My LinkedIn profile</a>, in French and in English.</p>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="reveal">
+          <h3 class="sub">Experience</h3>
+          <table class="tbl">
+            <tr><th scope="row">2026 →</th><td><b>Engineering apprentice</b><span>RTE, alongside ENSEEIHT</span></td></tr>
+            <tr><th scope="row">2022 – 2026</th><td><b>Apprentice technician, specialised substation team</b><span>RTE, Béziers</span></td></tr>
+            <tr><th scope="row">2020 – 2021</th><td><b>Apprentice electrician</b><span>Simon Frères, Béziers</span></td></tr>
+          </table>
+          <h3 class="sub">Skills</h3>
+          <table class="tbl">
+            <tr><th scope="row">High voltage</th><td>Maintenance of circuit breakers, disconnectors and transformers, infrared thermography, reading electrical drawings</td></tr>
+            <tr><th scope="row">Safety</th><td>HV safety rules and work procedures</td></tr>
+            <tr><th scope="row">Project</th><td>Planning and critical path, supplier selection, team coordination</td></tr>
+            <tr><th scope="row">Languages</th><td>French (native), English (B2)</td></tr>
+          </table>
+        </div>
+        <div class="reveal">
+          <h3 class="sub">Education</h3>
+          <table class="tbl">
+            <tr><th scope="row">2026 – 2029</th><td><b>Engineering degree (3EA), work-study</b><span>ENSEEIHT, Toulouse INP</span></td></tr>
+            <tr><th scope="row">2024 – 2026</th><td><b>BTS Systems Maintenance, with highest honours</b><span>Purple Campus, Béziers</span></td></tr>
+            <tr><th scope="row">2022 – 2024</th><td><b>Vocational baccalaureate MSPC, with highest honours</b><span>Purple Campus, Béziers</span></td></tr>
+            <tr><th scope="row">2021</th><td><b>CAP Electrician</b><span>Purple Campus, Béziers</span></td></tr>
+            <tr><th scope="row">2020</th><td><b>One year of psychology</b><span>Paul-Valéry University, Béziers</span></td></tr>
+            <tr><th scope="row">2019</th><td><b>Technological baccalaureate, marketing</b><span>Lycée Henri IV, Béziers</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="sub">My Job Glasses</h3>
+      <div class="talk reveal">
+        <div>
+          <h3>Major (Commandant) Tarak, French Army</h3>
+          <p class="meta">28 November 2026 · by phone</p>
+          <p>He holds a master's degree in mathematics and part of his career was in intelligence.</p>
+          <p>The defence sector has interested me from the start. I wanted to ask an officer whether he works with engineers, and which kinds, and to hear how he built his own path.</p>
+          <p><strong>What I took away:</strong> the army needs every kind of engineer, civil, mechanical, and electrical too.</p>
+        </div>
+        <a class="print" data-zoom href="career/job-glasses-1.jpg"><img src="career/job-glasses-1.jpg" alt="My Job Glasses booking confirmation: phone meeting with Commandant Tarak, French Army, 28 November 2026 at 15:30" width="1290" height="605" loading="lazy"></a>
+      </div>
+    </section>
+
+    <!-- ========== MOBILITY ========== -->
+    <section class="bay" id="mobility">
+      <header class="bay-head"><svg class="sw" viewBox="0 0 64 24" aria-hidden="true"><path class="in" d="M0 12H20"/><path class="blade" d="M20 12H44"/><path class="out" d="M44 12H64"/><circle cx="20" cy="12" r="3"/><circle cx="44" cy="12" r="3"/></svg><h2>Mobility</h2></header>
+      <div class="reveal"><span class="stamp">In progress</span></div>
+    </section>
+
+    <!-- ========== PASSIONS ========== -->
+    <section class="bay" id="passions">
+      <header class="bay-head"><svg class="sw" viewBox="0 0 64 24" aria-hidden="true"><path class="in" d="M0 12H20"/><path class="blade" d="M20 12H44"/><path class="out" d="M44 12H64"/><circle cx="20" cy="12" r="3"/><circle cx="44" cy="12" r="3"/></svg><h2>Passions</h2></header>
+      <div class="hobbies reveal">
+        <div>
+          <div class="entry">
+            <h3>Martial arts</h3>
+            <p>I train, and I'm a teaching assistant at my club.</p>
+          </div>
+          <div class="entry">
+            <h3>Piano</h3>
+          </div>
+          <div class="entry">
+            <h3>Chess</h3>
+          </div>
+        </div>
+        <div>
+          <a class="print" data-zoom href="images/chess.jpg"><img src="images/chess.jpg" alt="Léo playing chess with a colleague at an outdoor table next to a high-voltage substation" width="900" height="1200" loading="lazy"></a>
+          <span class="note"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M30 27C18 26 9 19 6 4M6 4l-4 7M6 4l7 4"/></svg>yes, that's a substation behind us</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CIVIC ENGAGEMENT ========== -->
+    <section class="bay" id="civic">
+      <header class="bay-head"><svg class="sw" viewBox="0 0 64 24" aria-hidden="true"><path class="in" d="M0 12H20"/><path class="blade" d="M20 12H44"/><path class="out" d="M44 12H64"/><circle cx="20" cy="12" r="3"/><circle cx="44" cy="12" r="3"/></svg><h2>Civic Engagement</h2></header>
+      <div class="reveal"><span class="stamp">In progress</span></div>
+    </section>
+  </div>
 </main>
 
-<footer>
-  <div class="waves" aria-hidden="true"><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path/><path/><path/></svg></div>
-  <div class="wrap">
-    <p class="kicker" aria-hidden="true">Contact</p>
-    <h2>Let's talk</h2>
-    <p>Apprenticeships, projects, or just a question about high voltage.</p>
-    <div class="actions" style="margin-top:1.8rem">
-      <a class="btn primary" href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/leo-coquelle-ilhe/" target="_blank" rel="noopener">LinkedIn <span class="arr ne" aria-hidden="true">↗</span></a>
-      <a class="btn" href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">CV <span class="arr d" aria-hidden="true">↓</span></a>
-    </div>
-    <div class="foot">
-      <p>Léo Coquelle Ilhe · Last updated November 2026</p>
-      <a href="#welcome">Back to top ↑</a>
+<footer class="cartouche">
+  <div class="tb">
+    <div><small>Drawn by</small><b>Léo Coquelle Ilhe</b></div>
+    <div><small>Title</small><b>e-Portfolio · ENSEEIHT 3EA</b></div>
+    <div><small>Date</small><b>November 2026</b></div>
+    <div><small>Sheet</small><b>1 / 1</b></div>
+    <div class="row2">
+      <span><small>Contact</small><a href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a></span>
+      <a href="https://www.linkedin.com/in/leo-coquelle-ilhe/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="career/CV_Leo_Coquelle_Ilhe_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="up" href="#welcome">Back to top</a>
     </div>
   </div>
 </footer>
 
 <dialog class="lb" aria-label="Image viewer">
   <button class="lb-x" type="button" aria-label="Close the image">×</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
+  <figure><img alt=""></figure>
 </dialog>
 
 <script>
@@ -697,23 +529,15 @@ footer .foot a:hover { color: var(--ink); }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-  /* Three-phase waves: three sines, 120 degrees apart, like the grid */
-  each(document.querySelectorAll('.waves svg'), function (svg) {
-    each(svg.querySelectorAll('path'), function (p, k) {
-      var d = '';
-      for (var x = 0; x <= 2400; x += 8) {
-        d += (x ? 'L' : 'M') + x + ' ' + (100 + 74 * Math.sin(x / 400 * 2 * Math.PI + k * 2 * Math.PI / 3)).toFixed(1);
-      }
-      p.setAttribute('d', d);
-    });
-  });
-
-  /* Top bar: active tab, sliding marker, reading progress */
+  /* Top bar, busbar and bay switches all follow the scroll */
   var top = document.querySelector('.top');
   var nav = top.querySelector('nav');
   var ind = nav.querySelector('.ind');
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var sheet = document.querySelector('.sheet');
+  var live = sheet.querySelector('.bus i');
+  var bays = Array.prototype.slice.call(sheet.querySelectorAll('.bay'));
   var cur = -1, waiting = false;
 
   function place() {
@@ -725,13 +549,23 @@ footer .foot a:hover { color: var(--ink); }
   }
   function update() {
     waiting = false;
-    var y = window.scrollY;
-    var max = root.scrollHeight - window.innerHeight;
+    var y = window.scrollY, vh = window.innerHeight;
+    var max = root.scrollHeight - vh;
+    var end = y >= max - 4;
     top.classList.toggle('scrolled', y > 8);
-    top.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
-    var probe = y + window.innerHeight * 0.35, c = 0;
-    sections.forEach(function (s, i) { if (s.offsetTop <= probe) c = i; });
-    if (y >= max - 4) c = sections.length - 1;
+
+    /* the live part of the busbar reaches a bit past mid-screen */
+    var front = vh * 0.62;
+    var box = sheet.getBoundingClientRect();
+    var busLength = live.parentNode.offsetHeight;
+    live.style.height = (end ? busLength : Math.max(0, Math.min(busLength, front - box.top))) + 'px';
+    bays.forEach(function (b) {
+      if (!b.classList.contains('on') && (end || b.firstElementChild.getBoundingClientRect().top + 12 <= front)) b.classList.add('on');
+    });
+
+    var c = 0;
+    sections.forEach(function (s, i) { if (s.getBoundingClientRect().top <= vh * 0.35) c = i; });
+    if (end) c = sections.length - 1;
     if (c === cur) return;
     cur = c;
     links.forEach(function (a, i) {
@@ -747,64 +581,27 @@ footer .foot a:hover { color: var(--ink); }
   function ask() { if (!waiting) { waiting = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', function () { place(); ask(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(); ask(); });
   update();
 
-  /* Reveal on scroll, staggered when several blocks arrive together */
+  /* Content fades in as it arrives */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       var n = 0;
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var el = e.target, delay = Math.min(n++, 5) * 90;
-        el.style.setProperty('--delay', delay + 'ms');
-        el.classList.add('seen');
-        io.unobserve(el);
-        setTimeout(function () { el.classList.add('done'); }, delay + 1000);
+        e.target.style.setProperty('--delay', Math.min(n++, 4) * 90 + 'ms');
+        e.target.classList.add('seen');
+        io.unobserve(e.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
     each(items, function (el) { io.observe(el); });
   } else {
-    each(items, function (el) { el.classList.add('seen'); el.classList.add('done'); });
+    each(items, function (el) { el.classList.add('seen'); });
   }
 
-  /* Soft light that follows the pointer on cards */
-  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest && e.target.closest('.card');
-      if (!c) return;
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }, { passive: true });
-  }
-
-  function transition(fn) {
-    if (document.startViewTransition && !reduce) return document.startViewTransition(fn);
-    fn();
-    return null;
-  }
-
-  /* Light / dark */
-  var themeBtn = document.getElementById('theme');
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  function paint() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    themeMeta.setAttribute('content', dark ? '#0B1015' : '#FFFFFF');
-  }
-  themeBtn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    transition(function () {
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      paint();
-    });
-  });
-  paint();
-
-  /* Pitch video: a large play button, never autoplay */
+  /* Pitch video: never starts on its own */
   var player = document.querySelector('.player');
   if (player) {
     var video = player.querySelector('video'), play = player.querySelector('.play');
@@ -818,9 +615,14 @@ footer .foot a:hover { color: var(--ink); }
   /* Image viewer */
   var box = document.querySelector('.lb');
   if (box && box.showModal) {
-    var big = box.querySelector('img'), cap = box.querySelector('figcaption'), thumb = null;
+    var big = box.querySelector('img'), thumb = null;
+    var transition = function (fn) {
+      if (document.startViewTransition && !reduce) return document.startViewTransition(fn);
+      fn();
+      return null;
+    };
     var clear = function () { if (thumb) thumb.style.viewTransitionName = ''; big.style.viewTransitionName = ''; };
-    each(document.querySelectorAll('a.pic, a.shot'), function (a) {
+    each(document.querySelectorAll('a[data-zoom]'), function (a) {
       a.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
         e.preventDefault();
@@ -834,7 +636,6 @@ footer .foot a:hover { color: var(--ink); }
           thumb.style.viewTransitionName = '';
           big.src = a.getAttribute('href');
           big.alt = thumb.alt;
-          cap.textContent = thumb.alt;
           if (!long) big.style.viewTransitionName = 'zoom';
           box.showModal();
           box.scrollTop = 0;
