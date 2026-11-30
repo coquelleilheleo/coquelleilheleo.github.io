@@ -6,4 +6,4 @@ Live site: https://coquelleilheleo.github.io
 
 Six tabs, following the ENSEEIHT FISA framework: Welcome, Projects, Career, Mobility, Passions, Civic Engagement.
 
-The whole site is one file, `index.html` (plus `photo.jpg`). In the HTML, a block marked `class="slot done"` is complete and its lamp lights up; a block marked `class="slot"` is still to be completed.
+The site is one page, `index.html`. The CV and cover letter are built from `career/cv.html` and `career/cover-letter.html`.
