@@ -98,7 +98,9 @@ a.print { cursor: zoom-in; }
 /* ---------- The sheet: one busbar, one bay per section ---------- */
 .sheet { position: relative; max-width: 66rem; margin: 0 auto; padding: 0 1.5rem 5.5rem; }
 .bus { position: absolute; left: 1.5rem; top: 0; bottom: 3rem; width: 3px; background: var(--ink); }
-.bus i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--red); }
+.bus i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--red); clip-path: inset(0 -8px); }
+.bus i::after { content: ""; position: absolute; left: -5px; right: -5px; top: -56px; height: calc(100% + 56px); background: radial-gradient(circle at 50% 28px, #FFF3DC 0 1.5px, rgba(255, 178, 64, .8) 2.6px, rgba(255, 178, 64, 0) 5.5px) 0 0 / 100% 56px repeat-y; animation: flow 1.15s linear infinite; }
+@keyframes flow { to { transform: translateY(56px); } }
 .bus::before { content: ""; position: absolute; left: 50%; top: -7px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--red); }
 .earth { position: absolute; left: -10.5px; bottom: -19px; width: 24px; height: 19px; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
 .bay { padding: 5rem 0 1rem calc(var(--sym) + var(--gap)); }
@@ -109,6 +111,14 @@ a.print { cursor: zoom-in; }
 .sw .blade { transform-origin: 20px 12px; transform: rotate(-36deg); transition: transform .6s cubic-bezier(.5, 1.6, .5, 1) .1s, stroke .3s .55s; }
 .bay.on .sw .in, .bay.on .sw circle:first-of-type { stroke: var(--red); }
 .bay.on .sw .blade { transform: none; stroke: var(--red); }
+.sw .spark path { stroke: #F2A019; stroke-width: 1.8; stroke-dasharray: .45 2; stroke-dashoffset: .45; opacity: 0; transition: none; }
+.sw .spark circle { fill: #FFD65C; stroke: none !important; opacity: 0; transform-origin: 44px 12px; }
+.bay.on .sw .spark path { animation: ray .46s ease-out .5s both; }
+.bay.on .sw .spark path:nth-child(2n) { animation-delay: .54s; animation-duration: .38s; }
+.bay.on .sw .spark path:nth-child(3n) { animation-delay: .58s; }
+.bay.on .sw .spark circle { animation: flash .42s ease-out .48s both; }
+@keyframes ray { 0% { stroke-dashoffset: .45; opacity: 1; } 75% { opacity: 1; } 100% { stroke-dashoffset: -1.05; opacity: 0; } }
+@keyframes flash { 0% { transform: scale(.15); opacity: 0; } 18% { opacity: .95; } 100% { transform: scale(1); opacity: 0; } }
 .bay.on .sw .out { stroke: var(--red); transition-delay: .65s; }
 .bay.on .sw circle:last-of-type { stroke: var(--red); transition-delay: .6s; }
 h2 { margin: 0; font: 700 clamp(2.1rem, 5.5vw, 3.2rem)/1 var(--cond); letter-spacing: .01em; text-transform: uppercase; color: var(--ink); }
@@ -146,6 +156,12 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
 .star dd.res { color: var(--ink); font-weight: 600; }
 .entry.split .print { --r: 1.3deg; }
 .crop img { aspect-ratio: 4 / 3; object-fit: cover; }
+.thermo { position: relative; display: block; overflow: hidden; }
+.thermo .ir { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); transition: clip-path .75s cubic-bezier(.6, .1, .3, 1); pointer-events: none; }
+.thermo .ir img { width: 100%; height: 100%; filter: url(#ironbow) contrast(1.12); }
+.thermo .ir::after { content: ""; position: absolute; right: 10px; top: 14%; bottom: 14%; width: 7px; border: 1px solid rgba(255, 255, 255, .85); background: linear-gradient(0deg, #00000A, #28006E, #6E0096, #B41478, #E14628, #F58C0A, #FFD228, #FFFFE6); }
+.thermo .ir i { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; opacity: .95; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .9)); background: linear-gradient(#fff, #fff) 50% 0 / 1.5px 100% no-repeat, linear-gradient(#fff, #fff) 0 50% / 100% 1.5px no-repeat; }
+@media (hover: hover) { a.print:hover .ir { clip-path: inset(0); } }
 
 /* Career */
 .film { max-width: 46rem; }
@@ -229,6 +245,7 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .js .reveal, .js .bay h2 { opacity: 1; transform: none; }
   .shot:hover img { transform: none; }
+  .bus i::after, .sw .spark { display: none; }
 }
 
 /* ---------- Small screens ---------- */
@@ -377,7 +394,7 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
       </article>
 
       <article class="entry split reveal">
-        <a class="print crop" data-zoom href="images/training-transformer.jpg"><img src="images/training-transformer.jpg" alt="Training transformer in the workshop, with a window showing its copper windings" width="1400" height="1050" loading="lazy"></a>
+        <a class="print crop" data-zoom href="images/training-transformer.jpg"><span class="thermo"><img src="images/training-transformer.jpg" alt="Training transformer in the workshop, with a window showing its copper windings" width="1400" height="1050" loading="lazy"><span class="ir" aria-hidden="true"><img src="images/training-transformer.jpg" alt="" width="1400" height="1050" loading="lazy"><i></i></span></span></a>
         <div>
           <h3>Training transformer</h3>
           <p class="meta">RTE · my current mission · since 2026</p>
@@ -545,6 +562,17 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
   </div>
 </footer>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ironbow" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0 .16 .43 .71 .88 .96 1 1"/>
+      <feFuncG type="table" tableValues="0 0 0 .08 .27 .55 .82 1"/>
+      <feFuncB type="table" tableValues=".04 .43 .59 .47 .16 .04 .16 .9"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
 <dialog class="lb" aria-label="Image viewer">
   <button class="lb-x" type="button" aria-label="Close the image">×</button>
   <figure><img alt=""></figure>
@@ -565,6 +593,22 @@ h3 { margin: 0; font: 600 1.75rem/1.1 var(--cond); color: var(--ink); text-wrap:
   var sheet = document.querySelector('.sheet');
   var live = sheet.querySelector('.bus i');
   var bays = Array.prototype.slice.call(sheet.querySelectorAll('.bay'));
+
+  /* a few sparks at the contact of each disconnector, played when it closes */
+  if (!reduce) each(sheet.querySelectorAll('.sw'), function (svg) {
+    var ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g');
+    g.setAttribute('class', 'spark');
+    ['l8 -11', 'l12 -5', 'l13 2', 'l9 10', 'l3 13', 'l-4 -12', 'l-7 10'].forEach(function (d) {
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', 'M44 12' + d);
+      p.setAttribute('pathLength', '1');
+      g.appendChild(p);
+    });
+    var c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', '44'); c.setAttribute('cy', '12'); c.setAttribute('r', '10');
+    g.appendChild(c);
+    svg.appendChild(g);
+  });
   var cur = -1, waiting = false;
 
   function place() {
