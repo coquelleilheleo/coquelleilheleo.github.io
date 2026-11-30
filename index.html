@@ -184,6 +184,28 @@ h2 { font: 700 2rem/1.1 "Barlow Semi Condensed", "Arial Narrow", sans-serif; mar
 .slot h3 { margin: 0 0 .25rem; font-size: 1.1rem; font-weight: 600; }
 .slot p { margin: 0; color: var(--muted); font-size: .98rem; }
 .photo { width: 9rem; aspect-ratio: 4 / 5; display: grid; place-items: center; color: var(--muted); }
+.photo.done { padding: .35rem; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px; }
+.slot p + p, .slot p + ul, .slot ul + p { margin-top: .5rem; }
+.slot ul { margin: .35rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .98rem; }
+.slot li + li { margin-top: .2rem; }
+.slot strong { color: var(--ink); font-weight: 600; }
+.slot a { color: var(--ink); text-decoration-color: var(--live); text-underline-offset: 3px; }
+.slot a:hover { color: var(--live); }
+.slot a:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
+.meta { display: block; color: var(--muted); font-size: .9rem; margin: -.1rem 0 .35rem; }
+.slot h4 { margin: .9rem 0 0; font-size: 1rem; font-weight: 600; }
+.cv-row { display: grid; grid-template-columns: 6.5rem 1fr; gap: .1rem .75rem; margin-top: .35rem; font-size: .98rem; }
+.cv-row b { color: var(--live); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cv-row span { color: var(--muted); }
+.cv-row span strong { display: block; }
+.shot { display: block; margin-top: .75rem; height: 16rem; overflow: hidden; border: 1.5px solid var(--line); border-radius: 3px; }
+.shot img { width: 100%; height: auto; display: block; }
+.shot:hover { border-color: var(--live); }
+@media (max-width: 34rem) {
+  .cv-row { grid-template-columns: 1fr; }
+  .cv-row span { margin-bottom: .45rem; }
+}
 
 /* Indicator lamp on each branch: lit when the block is filled and the site is powered */
 .lamp {
@@ -267,51 +289,123 @@ footer p { margin: 0; padding: .55rem 0 0 var(--indent); color: var(--muted); fo
   <section id="tab-welcome">
     <h2>Welcome</h2>
     <div class="stack">
-      <div class="slot photo">Photo</div>
-      <div class="slot"><h3>About me</h3><p>Short introduction: ENSEEIHT student and apprentice.</p></div>
-      <div class="slot"><h3>Links</h3><p>LinkedIn, CV, contact.</p></div>
+      <div class="slot photo done"><img src="photo.jpg" alt="Portrait of Léo Coquelle Ilhe" width="480" height="600"></div>
+      <div class="slot done"><h3>About me</h3>
+        <p>I'm Léo, 25, a first-year engineering apprentice in the 3EA programme (electrical engineering and automation) at ENSEEIHT in Toulouse.</p>
+        <p>Since 2022 I've been working at RTE, the French electricity transmission system operator, in a specialised substation maintenance team in Béziers: high-voltage circuit breakers, disconnectors, power transformers and measurement units, with strict safety rules and a lot of autonomy in the field.</p>
+        <p>My path wasn't a straight line: a marketing baccalaureate, a year of psychology, then a CAP as an electrician. That last one made the choice for me. RTE offered me a job after my BTS; I chose to go on to an engineering degree instead, with my management's support, and to stay with RTE as an apprentice.</p>
+      </div>
+      <div class="slot done"><h3>Links</h3>
+        <ul>
+          <li>Email: <a href="mailto:leoxilhe@gmail.com">leoxilhe@gmail.com</a></li>
+          <li>CV: <a href="#career">see the Career tab</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section id="tab-projects">
     <h2>Projects</h2>
-    <p class="intro">Each project: context, my role, what I did, result.</p>
+    <p class="intro">Company and ENSEEIHT projects, each told the same way: situation, task, action, result.</p>
     <div class="stack">
-      <div class="slot"><h3>Apprenticeship projects</h3><p>To be completed.</p></div>
+      <div class="slot done"><h3>High-voltage substation maintenance</h3>
+        <span class="meta">Apprenticeship · RTE, Béziers · 2022 – 2026</span>
+        <p><strong>Situation.</strong> RTE runs France's high-voltage transmission grid. Its specialised substation teams keep the equipment of their area available and safe.</p>
+        <p><strong>Task.</strong> As an apprentice technician in one of those teams, first during my vocational baccalaureate, then during my BTS, I maintained the high-voltage equipment of the substations around Béziers.</p>
+        <p><strong>Action.</strong></p>
+        <ul>
+          <li>Preventive and corrective maintenance of circuit breakers, disconnectors, power transformers and measurement units.</li>
+          <li>Infrared thermography: setting up the camera, finding hot spots, writing the intervention reports.</li>
+          <li>Applying high-voltage safety rules and work procedures, travelling regularly between substations.</li>
+        </ul>
+        <p><strong>Tools.</strong> Infrared camera, electrical diagrams and drawings, HV work procedures.</p>
+        <p><strong>Result.</strong> Four years in the team, and a job offer from RTE once I had my BTS.</p>
+      </div>
+      <div class="slot done"><h3>Equipment replacement: site lead</h3>
+        <span class="meta">End-of-course project · BTS Systems Maintenance · 2026</span>
+        <p><strong>Situation.</strong> The final project of my BTS Systems Maintenance.</p>
+        <p><strong>Task.</strong> Lead the full replacement of motor-driven fans, motor pumps, cabling and protection devices, from the study to the delivery.</p>
+        <p><strong>Action.</strong></p>
+        <ul>
+          <li>Planned the operations and identified the critical path.</li>
+          <li>Drew up the quotes and selected the suppliers.</li>
+          <li>Coordinated the contractors, assigned the tasks, supervised the site.</li>
+          <li>Handled technical surprises and made the trade-offs on my own.</li>
+        </ul>
+        <p><strong>Result.</strong> Delivered within the operational constraints, with congratulations from the Works Manager for the rigour of the execution.</p>
+      </div>
+      <div class="slot"><h3>Current apprenticeship mission</h3><p>My mission as an ENSEEIHT apprentice: to be completed.</p></div>
       <div class="slot"><h3>ENSEEIHT projects</h3><p>To be completed.</p></div>
     </div>
   </section>
 
   <section id="tab-career">
     <h2>Career</h2>
+    <p class="intro">One real job ad drives everything below: my CV, my cover letter, my LinkedIn headline and my pitch tell the same story.</p>
     <div class="stack">
-      <div class="slot"><h3>Job ad</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>CV</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>Cover letter</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>LinkedIn</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>My Job Glasses interviews</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>Elevator pitch</h3><p>To be completed.</p></div>
+      <div class="slot done"><h3>1 · The job ad</h3>
+        <span class="meta">GE Vernova · Verviers, Belgium · posted 23 October 2026 · Job ID R5056897</span>
+        <p><strong>Field Engineer – High Voltage / Gas-Insulated Switchgear Equipment.</strong> Installation, testing, commissioning and troubleshooting of high-voltage equipment, on site, with engineering teams, contractors and customers.</p>
+        <p><strong>Why this ad.</strong> It asks for what four years at RTE taught me: experience in electrical substations and maintenance, transformers and switchgear, reading drawings, strong safety awareness and autonomy on site. It is international, in English, and French is an advantage.</p>
+        <ul>
+          <li><a href="https://careers.gevernova.com/field-engineer-high-voltage-gas-insulated-switchgear-equipment-m-f/job/R5056897" target="_blank" rel="noopener">Read the ad on GE Vernova's site</a></li>
+          <li><a href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener">Screenshot of the ad (30 November 2026)</a></li>
+        </ul>
+        <a class="shot" href="career/job-ad-ge-vernova.jpg" target="_blank" rel="noopener"><img src="career/job-ad-ge-vernova.jpg" alt="Screenshot of the GE Vernova job ad: Field Engineer, High Voltage / Gas-Insulated Switchgear Equipment" width="1100" height="3060" loading="lazy"></a>
+      </div>
+      <div class="slot done"><h3>My CV</h3>
+        <span class="meta">High-Voltage Maintenance Technician · RTE Apprentice</span>
+        <h4>Experience</h4>
+        <div class="cv-row">
+          <b>2022 – 2026</b><span><strong>Apprentice technician, specialised substation team</strong>RTE, Béziers</span>
+          <b>2020 – 2021</b><span><strong>Apprentice electrician</strong>Simon Frères, Béziers</span>
+        </div>
+        <h4>Education</h4>
+        <div class="cv-row">
+          <b>2026 →</b><span><strong>Engineering degree (3EA), work-study</strong>ENSEEIHT, Toulouse</span>
+          <b>2024 – 2026</b><span><strong>BTS Systems Maintenance, option A</strong>Purple Campus, Béziers</span>
+          <b>2022 – 2024</b><span><strong>Vocational baccalaureate MSPC, with distinction</strong>Purple Campus, Béziers</span>
+          <b>2021</b><span><strong>CAP Electrician</strong>Purple Campus, Béziers</span>
+          <b>2020</b><span><strong>One year of psychology</strong>Paul-Valéry University, Béziers</span>
+          <b>2019</b><span><strong>Technological baccalaureate, marketing</strong>Lycée Henri IV, Béziers</span>
+        </div>
+        <h4>Skills</h4>
+        <ul>
+          <li><strong>Technical:</strong> preventive and corrective HV maintenance, infrared thermography, reading electrical diagrams and drawings.</li>
+          <li><strong>Project management:</strong> planning and critical path, quotes and supplier selection, team coordination.</li>
+          <li><strong>Safety:</strong> HV safety rules and procedures.</li>
+          <li><strong>Languages:</strong> French (native), English (B2).</li>
+        </ul>
+      </div>
+      <div class="slot"><h3>My cover letter</h3><p>In English, answering the job ad point by point: to be completed.</p></div>
+      <div class="slot"><h3>2 · LinkedIn</h3><p>My up-to-date profile, with my apprenticeship as current position: to be completed.</p></div>
+      <div class="slot"><h3>3 · My Job Glasses interview 1</h3><p>Who I met, why, and what I learnt: to be completed.</p></div>
+      <div class="slot"><h3>My Job Glasses interview 2</h3><p>Who I met, why, and what I learnt: to be completed.</p></div>
+      <div class="slot"><h3>Elevator pitch video</h3><p>Three minutes in English: who I am today, a short look back, and where I'm going. To be completed.</p></div>
     </div>
   </section>
 
   <section id="tab-mobility">
     <h2>Mobility</h2>
+    <p class="intro">ENSEEIHT asks for 17 weeks abroad, to be validated by semester 9. Three international projects, each with the destination, my reasons, and how it fits with RTE.</p>
     <div class="stack">
-      <div class="slot"><h3>First choice</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>Second choice</h3><p>To be completed.</p></div>
-      <div class="slot"><h3>Third choice</h3><p>To be completed.</p></div>
+      <div class="slot"><h3>First choice</h3><p>Destination, reasons, feasibility with RTE: to be completed.</p></div>
+      <div class="slot"><h3>Second choice</h3><p>Destination, reasons, feasibility with RTE: to be completed.</p></div>
+      <div class="slot"><h3>Third choice</h3><p>Destination, reasons, feasibility with RTE: to be completed.</p></div>
     </div>
   </section>
 
   <section id="tab-passions">
     <h2>Passions</h2>
     <div class="stack">
-      <div class="slot"><h3>To be completed</h3><p>Sport, personal projects, activities.</p></div>
+      <div class="slot done"><h3>Martial arts</h3><p>I train, and I'm also a teaching assistant: helping others learn the moves I'm still working on.</p></div>
+      <div class="slot done"><h3>Piano and chess</h3><p>Two things that reward patience and practice, away from the substations.</p></div>
     </div>
   </section>
 
   <section id="tab-civic">
     <h2>Civic Engagement</h2>
+    <p class="intro">40 hours of civic engagement, to be validated by semester 9.</p>
     <div class="stack">
       <div class="slot"><h3>Hours completed</h3><p>To be completed.</p></div>
       <div class="slot"><h3>Hours planned</h3><p>To be completed.</p></div>
@@ -326,7 +420,7 @@ footer p { margin: 0; padding: .55rem 0 0 var(--indent); color: var(--muted); fo
     <line x1="6" y1="19" x2="18" y2="19"/>
     <line x1="10" y1="24" x2="14" y2="24"/>
   </svg>
-  <p>Last updated September 2026</p>
+  <p>Last updated November 2026</p>
 </footer>
 
 <script>
