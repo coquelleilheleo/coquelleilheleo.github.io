@@ -355,7 +355,15 @@ h3 { font: 600 1.35rem/1.25 var(--sans); letter-spacing: -.018em; }
 h2 span:last-child { text-wrap: balance; }
 
 /* ================= Scroll choreography ================= */
-body { background-color: color-mix(in srgb, var(--tint, var(--bg)) 3.5%, var(--bg)); transition: background-color 1.2s var(--ease); }
+/* page tint: a glow in the colour of the section's number, eased from one section to the next */
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #0C1116; }
+:root { --tint: var(--bg); transition: --tint 1.4s var(--ease); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 90% 6%, color-mix(in srgb, var(--tint) 10%, transparent), transparent 72%),
+    radial-gradient(ellipse 60% 55% at 4% 100%, color-mix(in srgb, var(--tint) 5%, transparent), transparent 70%),
+    color-mix(in srgb, var(--tint) 2.5%, var(--bg)); }
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: background-color .5s; pointer-events: none; }
 .js .reveal { transition: opacity .8s var(--ease) var(--delay, 0ms), transform .8s var(--ease) var(--delay, 0ms), translate 1s var(--ease) var(--delay, 0ms), clip-path 1.1s cubic-bezier(.7, 0, .2, 1) var(--delay, 0ms); }
 
@@ -817,6 +825,8 @@ body { background-color: color-mix(in srgb, var(--tint, var(--bg)) 3.5%, var(--b
     g.appendChild(c);
     svg.appendChild(g);
   });
+  /* the page tint follows the bays, in the colour of their number (the hero takes the blue of its night sky) */
+  var zones = [sections[0]].concat(bays), zone = -1;
   var cur = -1, waiting = false;
 
   function place() {
@@ -843,6 +853,14 @@ body { background-color: color-mix(in srgb, var(--tint, var(--bg)) 3.5%, var(--b
     bays.forEach(function (b) {
       if (!b.classList.contains('on') && (end || b.firstElementChild.getBoundingClientRect().top + 12 <= front)) b.classList.add('on');
     });
+
+    var z = 0;
+    zones.forEach(function (s, i) { if (s.getBoundingClientRect().top <= vh * 0.5) z = i; });
+    if (end) z = zones.length - 1;
+    if (z !== zone) {
+      zone = z;
+      root.style.setProperty('--tint', z ? zones[z].style.getPropertyValue('--c') : 'var(--blue)');
+    }
 
     var c = 0;
     sections.forEach(function (s, i) { if (s.getBoundingClientRect().top <= vh * 0.35) c = i; });
@@ -1399,10 +1417,11 @@ body { background-color: color-mix(in srgb, var(--tint, var(--bg)) 3.5%, var(--b
     each(document.querySelectorAll('.rating > div'), function (d, i) { d.style.setProperty('--s', i); });
     each(document.querySelectorAll('.hobbies .entry'), function (d, i) { d.style.setProperty('--s', i); });
 
-    /* 6. Page tint follows the section you are in, and a progress bar fills under the nav */
+    /* 6. A progress bar fills under the nav, in the colour of the page tint */
     var bar = document.createElement('i');
     bar.className = 'progress';
     bar.setAttribute('aria-hidden', 'true');
+    bar.style.background = 'var(--tint)';
     top.appendChild(bar);
     var tickBoxes = Array.prototype.slice.call(document.querySelectorAll('.ticker'));
 
@@ -1412,8 +1431,6 @@ body { background-color: color-mix(in srgb, var(--tint, var(--bg)) 3.5%, var(--b
       vhNow = vh;
       var max = root.scrollHeight - vh;
       bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0).toFixed(4) + ')';
-      var on = links[cur] || links[0];
-      if (on) { var c = on.style.getPropertyValue('--c'); bar.style.background = c; root.style.setProperty('--tint', c); }
 
       var h = stage.offsetHeight;
       stage.style.setProperty('--hk', clamp(y / h).toFixed(3));
